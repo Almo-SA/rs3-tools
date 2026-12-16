@@ -5479,13 +5479,15 @@ body {
   }
   function hit(k) { hitA(k); hitB(k); return Promise.resolve(true); }
   function best(a, b, k) {
-    var v = null, s = readStore(), old = s[k];
-    if (typeof a === "number" && (v === null || a > v)) v = a;
-    if (typeof b === "number" && (v === null || b > v)) v = b;
-    if (typeof old === "number" && (v === null || old > v)) v = old;
-    if (v !== null && v !== old) { s[k] = v; writeStore(s); }
-    return v === null ? 0 : v;
-  }
+      var live = null, s = readStore(), old = s[k];
+      if (typeof a === "number") live = a;
+      if (typeof b === "number" && (live === null || b > live)) live = b;
+      if (live !== null) {
+        if (s[k] !== live) { s[k] = live; writeStore(s); }
+        return live;
+      }
+      return typeof old === "number" ? old : 0;
+    }
   function get(k) {
     return Promise.all([getA(k), getB(k)])
       .then(function (r) { return best(r[0], r[1], k); })
