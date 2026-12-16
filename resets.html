@@ -5535,7 +5535,6 @@ body {
     claim("owner-" + fp()).then(function (c) { if (!c) hit(key); });
   }
   window.RS3C = { hit: hit, get: get, claim: claim, track: track, fp: fp };
-  try { window.RS3C.track("resets"); } catch (e) { /* ignore */ }
 })();
 </script>
 <script>
