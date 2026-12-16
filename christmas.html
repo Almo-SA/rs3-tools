@@ -5510,6 +5510,100 @@ body {
 <div id="root"></div>
 <script>
 (function () {
+  if (window.RS3C) return;
+
+  var A = "https://abacus.jasoncameron.dev", NS = "almo-s-rs3-tools";
+  var B = "https://countapi.mileshilliard.com/api/v1", BP = "almo-rs3-tools-";
+  var STORE = "rs3counts.v1", OWNER = "rs3owner.v1", TIMEOUT = 3500;
+  function race(p) {
+    return Promise.race([p, new Promise(function (res) { setTimeout(function () { res(null); }, TIMEOUT); })]);
+  }
+  function readStore() { try { return JSON.parse(window.localStorage.getItem(STORE) || "{}") || {}; } catch (e) { return {}; } }
+  function writeStore(o) { try { window.localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) { /* ignore */ } }
+  function num(j) {
+    if (!j) return null;
+    var v = j.value;
+    if (typeof v === "string") v = parseInt(v, 10);
+    return (typeof v === "number" && isFinite(v) && v >= 0) ? v : null;
+  }
+  function getJSON(u) {
+    return race(fetch(u, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; }));
+  }
+  function getA(k) { return getJSON(A + "/get/" + NS + "/" + encodeURIComponent(k)).then(num); }
+  function getB(k) { return getJSON(B + "/get/" + encodeURIComponent(BP + k)).then(num); }
+  function hitA(k) {
+    return race(fetch(A + "/hit/" + NS + "/" + encodeURIComponent(k), { cache: "no-store" })
+      .then(function (r) { return r.ok; }).catch(function () { return false; }));
+  }
+  function hitB(k) {
+    return race(fetch(B + "/hit/" + encodeURIComponent(BP + k), { cache: "no-store" })
+      .then(function (r) { return r.ok; }).catch(function () { return false; }));
+  }
+  function hit(k) { hitA(k); hitB(k); return Promise.resolve(true); }
+  function best(a, b, k) {
+    var v = null, s = readStore(), old = s[k];
+    if (typeof a === "number" && (v === null || a > v)) v = a;
+    if (typeof b === "number" && (v === null || b > v)) v = b;
+    if (typeof old === "number" && (v === null || old > v)) v = old;
+    if (v !== null && v !== old) { s[k] = v; writeStore(s); }
+    return v === null ? 0 : v;
+  }
+  function get(k) {
+    return Promise.all([getA(k), getB(k)])
+      .then(function (r) { return best(r[0], r[1], k); })
+      .catch(function () { return best(null, null, k); });
+  }
+  function claim(k) {
+    return Promise.all([getA(k), getB(k)]).then(function (r) {
+      return (typeof r[0] === "number" && r[0] > 0) || (typeof r[1] === "number" && r[1] > 0);
+    }).catch(function () { return false; });
+  }
+  function fp() {
+    var s = "unknown";
+    try {
+      var n = navigator;
+      s = [n.userAgent, n.language, n.platform, n.hardwareConcurrency, n.maxTouchPoints,
+        screen.width, screen.height, screen.colorDepth, window.devicePixelRatio,
+        Intl.DateTimeFormat().resolvedOptions().timeZone].join("|");
+    } catch (e) { /* ignore */ }
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return ("0000000" + h.toString(16)).slice(-8);
+  }
+  function mode() {
+    var src = "";
+    try { src += " " + String((window.instinctFile && window.instinctFile.initialRoute) || ""); } catch (e) { /* ignore */ }
+    try { src += " " + window.location.href; } catch (e) { /* ignore */ }
+    try { src += " " + decodeURIComponent(window.location.hash || ""); } catch (e) { /* ignore */ }
+    try { src += " " + document.referrer; } catch (e) { /* ignore */ }
+    if (/[?&\/#]owner=1\b|[?&\/#]me=1\b/.test(src)) return "owner";
+    if (/[?&\/#]t=1\b|[#\/]t\b(?!=)/.test(src)) return "test";
+    return "";
+  }
+  function ownerMarked() {
+    var g = [function () { return window.localStorage; }, function () { return window.sessionStorage; }];
+    for (var i = 0; i < g.length; i++) { try { if (g[i]().getItem(OWNER) === "1") return true; } catch (e) { /* ignore */ } }
+    return false;
+  }
+  function setOwner() {
+    var g = [function () { return window.localStorage; }, function () { return window.sessionStorage; }];
+    for (var i = 0; i < g.length; i++) { try { g[i]().setItem(OWNER, "1"); return; } catch (e) { /* ignore */ } }
+  }
+  function track(key) {
+    var m = mode();
+    if (m === "test") { hit(key + "-test"); return; }
+    if (m === "owner") { setOwner(); hit("owner-" + fp()); return; }
+    if (ownerMarked()) return;
+    claim("owner-" + fp()).then(function (c) { if (!c) hit(key); });
+  }
+  window.RS3C = { hit: hit, get: get, claim: claim, track: track, fp: fp };
+  try { window.RS3C.track("christmas"); } catch (e) { /* ignore */ }
+})();
+</script>
+<script>
+(function () {
   if (window.instinctFile) return;
   var route = "/";
   try { route = decodeURIComponent((location.hash || "").slice(1)) || "/"; } catch (e) {}
@@ -18200,13 +18294,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     return ("0000000" + h2.toString(16)).slice(-8);
   }
-  function hasOwnerClaim(fp) {
-    return fetch(VISIT_API + "/get/" + VISIT_NS + "/owner-" + fp, { cache: "no-store" }).then((r) => r.ok).catch(() => false);
-  }
-  function hitKey(key) {
-    fetch(VISIT_API + "/hit/" + VISIT_NS + "/" + key, { cache: "no-store" }).catch(() => {
-    });
-  }
+  function hasOwnerClaim(fp) { return window.RS3C ? window.RS3C.claim(fp) : Promise.resolve(false); }
+  function hitKey(key) { return window.RS3C ? window.RS3C.hit(key) : Promise.resolve(false); }
   function VisitTracker({ pageKey }) {
     const ctx = Dt();
     const [timedOut, setTimedOut] = (0, import_react30.useState)(false);
