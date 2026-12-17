@@ -5431,10 +5431,20 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
       }
       return typeof old === "number" ? old : 0;
     }
+  var LIVE_URL = "live.json", liveP = null;
+  function loadLive() {
+    if (!liveP) {
+      liveP = race(fetch(LIVE_URL + "?ts=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; }));
+    }
+    return liveP;
+  }
   function get(k) {
-    return Promise.all([getA(k), getB(k)])
-      .then(function (r) { return best(r[0], r[1], k); })
-      .catch(function () { return best(null, null, k); });
+    return loadLive().then(function (j) {
+      if (j && j.counts && typeof j.counts[k] === "number") return best(j.counts[k], null, k);
+      return Promise.all([getA(k), getB(k)]).then(function (r) { return best(r[0], r[1], k); });
+    }).catch(function () { return best(null, null, k); });
   }
   function claim(k) {
     return Promise.all([getA(k), getB(k)]).then(function (r) {
@@ -5479,7 +5489,7 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
     if (ownerMarked()) return;
     claim("owner-" + fp()).then(function (c) { if (!c) hit(key); });
   }
-  window.RS3C = { hit: hit, get: get, claim: claim, track: track, fp: fp };
+  window.RS3C = { hit: hit, get: get, claim: claim, track: track, fp: fp, live: loadLive };
 })();
 </script>
 <script>
@@ -18287,7 +18297,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       let cancelled = false;
       (async () => {
         try {
-          const v = YT_VIDEOS;
+          const j = await (window.RS3C ? window.RS3C.live() : Promise.resolve(null));
+          let v = YT_VIDEOS;
+          if (j && j.videos && j.videos.length) {
+            j.videos.forEach((x) => {
+              YT_STATS[x.id] = { views: x.views, dur: x.dur };
+            });
+            if (j.read) YT_STATS_DATE = j.read;
+            v = j.videos;
+          }
           if (!cancelled) setVideos(v);
         } catch (e2) {
           if (!cancelled) setFailed(true);
