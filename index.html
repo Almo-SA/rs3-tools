@@ -5393,12 +5393,10 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
 
   var A = "https://abacus.jasoncameron.dev", NS = "almo-s-rs3-tools";
   var B = "https://countapi.mileshilliard.com/api/v1", BP = "almo-rs3-tools-";
-  var STORE = "rs3counts.v1", OWNER = "rs3owner.v1", TIMEOUT = 3500;
+  var OWNER = "rs3owner.v1", TIMEOUT = 3500;
   function race(p) {
     return Promise.race([p, new Promise(function (res) { setTimeout(function () { res(null); }, TIMEOUT); })]);
   }
-  function readStore() { try { return JSON.parse(window.localStorage.getItem(STORE) || "{}") || {}; } catch (e) { return {}; } }
-  function writeStore(o) { try { window.localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) { /* ignore */ } }
   function num(j) {
     if (!j) return null;
     var v = j.value;
@@ -5430,25 +5428,6 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
       .then(function (r) { return r.ok; }).catch(function () { return false; }));
   }
   function hit(k) { hitA(k); hitB(k); return Promise.resolve(true); }
-  function best(a, b, k) {
-      var live = null, s = readStore(), old = s[k];
-      if (typeof a === "number") live = a;
-      if (typeof b === "number" && (live === null || b > live)) live = b;
-      if (live !== null) {
-        if (s[k] !== live) { s[k] = live; writeStore(s); }
-        return live;
-      }
-      return typeof old === "number" ? old : 0;
-    }
-  var LIVE_URL = "live.json", liveP = null;
-  function loadLive() {
-    if (!liveP) {
-      liveP = race(fetch(LIVE_URL + "?ts=" + Date.now(), { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; }));
-    }
-    return liveP;
-  }
   function get(k) {
     return Promise.all([getA(k), getB(k)]).then(function (r) {
       var vals = r.filter(function (x) { return typeof x === "number"; });
