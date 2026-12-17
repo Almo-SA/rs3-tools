@@ -5410,8 +5410,17 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; }));
   }
-  function getA(k) { return getJSON(A + "/get/" + NS + "/" + encodeURIComponent(k)).then(num); }
-  function getB(k) { return getJSON(B + "/get/" + encodeURIComponent(BP + k)).then(num); }
+  function getOne2(url) {
+    return race(fetch(url, { cache: "no-store" }).then(function (r) {
+      if (r.status === 404) return -1;
+      return r.ok ? r.json() : null;
+    }).catch(function () { return null; })).then(function (j) {
+      if (j === -1) return -1;
+      return num(j);
+    });
+  }
+  function getA(k) { return getOne2(A + "/get/" + NS + "/" + encodeURIComponent(k)); }
+  function getB(k) { return getOne2(B + "/get/" + encodeURIComponent(BP + k)); }
   function hitA(k) {
     return race(fetch(A + "/hit/" + NS + "/" + encodeURIComponent(k), { cache: "no-store" })
       .then(function (r) { return r.ok; }).catch(function () { return false; }));
@@ -5441,10 +5450,12 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
     return liveP;
   }
   function get(k) {
-    return loadLive().then(function (j) {
-      if (j && j.counts && typeof j.counts[k] === "number") return best(j.counts[k], null, k);
-      return Promise.all([getA(k), getB(k)]).then(function (r) { return best(r[0], r[1], k); });
-    }).catch(function () { return best(null, null, k); });
+    return Promise.all([getA(k), getB(k)]).then(function (r) {
+      var vals = r.filter(function (x) { return typeof x === "number"; });
+      if (!vals.length) throw new Error("counter unavailable");
+      var v = Math.max.apply(null, vals);
+      return v < 0 ? 0 : v;
+    });
   }
   function claim(k) {
     return Promise.all([getA(k), getB(k)]).then(function (r) {
