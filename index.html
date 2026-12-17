@@ -5428,6 +5428,15 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
       .then(function (r) { return r.ok; }).catch(function () { return false; }));
   }
   function hit(k) { hitA(k); hitB(k); return Promise.resolve(true); }
+  var LIVE_URL = "live.json", liveP = null;
+  function loadLive() {
+    if (!liveP) {
+      liveP = race(fetch(LIVE_URL + "?ts=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; }));
+    }
+    return liveP;
+  }
   function get(k) {
     return Promise.all([getA(k), getB(k)]).then(function (r) {
       var vals = r.filter(function (x) { return typeof x === "number"; });
