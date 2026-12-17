@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Almo S · RS3 tools</title>
 <style>
@@ -5360,10 +5364,29 @@ body {
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 
+
+/* Pull-to-refresh: the sheet-frame base CSS sets overscroll-behavior:none on html/body,
+   which makes Chrome on Android ignore the pull-down gesture. Restore the browser default
+   on the y axis (inner scroll containers keep their own contain rules). */
+html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-y: auto; }
+.hub-refresh-btn {
+  position: fixed; top: 10px; right: 12px; z-index: 2147483000;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 999px;
+  border: 1px solid rgba(217,180,91,.55);
+  background: rgba(20,21,24,.82); color: #d9b45b;
+  font: 500 13px/1 "Open Sans", system-ui, -apple-system, sans-serif;
+  letter-spacing: .02em; cursor: pointer;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+}
+.hub-refresh-btn:active { transform: scale(.97); }
 </style>
 </head>
 <body>
 <div id="root"></div>
+<button class="hub-refresh-btn" type="button" aria-label="Refresh the page" onclick="location.replace(location.pathname + '?v=' + Date.now())">&#8635; Refresh</button>
+
 <script>
 (function () {
   if (window.RS3C) return;
@@ -18444,6 +18467,26 @@ react-router/dist/development/index.mjs:
    *)
 */
 
+</script>
+
+<script>
+/* GitHub Pages serves this page with cache-control max-age=600, so a phone can show a
+   version up to ten minutes old after a bake. version.json is fetched with no-store and,
+   when it differs from the build baked below, the page is swapped for a fresh URL. */
+var RS3_VERSION = "20261217-1310";
+(function () {
+  try {
+    fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.v || j.v === RS3_VERSION) return;
+        var u = new URL(location.href);
+        u.searchParams.set("v", j.v);
+        location.replace(u.toString());
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
