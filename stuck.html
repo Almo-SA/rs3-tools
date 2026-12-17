@@ -5378,6 +5378,7 @@ body {
 
 </style>
 
+
 </head>
 <body>
 <div id="root"></div>
@@ -15238,7 +15239,7 @@ body {
       return entries[index];
     }
     function createMemoryLocation(to, state = null, key, mask) {
-      let location2 = createLocation(
+      let location = createLocation(
         entries ? getCurrentLocation().pathname : "/",
         to,
         state,
@@ -15246,12 +15247,12 @@ body {
         mask
       );
       warning(
-        location2.pathname.charAt(0) === "/",
+        location.pathname.charAt(0) === "/",
         `relative pathnames are not supported in memory history: ${JSON.stringify(
           to
         )}`
       );
-      return location2;
+      return location;
     }
     function createHref2(to) {
       return typeof to === "string" ? to : createPath(to);
@@ -15331,7 +15332,7 @@ body {
     return Math.random().toString(36).substring(2, 10);
   }
   function createLocation(current, to, state = null, key, mask) {
-    let location2 = {
+    let location = {
       pathname: typeof current === "string" ? current : current.pathname,
       search: "",
       hash: "",
@@ -15344,7 +15345,7 @@ body {
       key: to && to.key || key || createKey(),
       mask
     };
-    return location2;
+    return location;
   }
   function createPath({
     pathname = "/",
@@ -15382,8 +15383,8 @@ body {
     return matchRoutesImpl(routes, locationArg, basename, false);
   }
   function matchRoutesImpl(routes, locationArg, basename, allowPartial, precomputedBranches) {
-    let location2 = typeof locationArg === "string" ? parsePath(locationArg) : locationArg;
-    let pathname = stripBasename(location2.pathname || "/", basename);
+    let location = typeof locationArg === "string" ? parsePath(locationArg) : locationArg;
+    let pathname = stripBasename(location.pathname || "/", basename);
     if (pathname == null) {
       return null;
     }
@@ -15939,9 +15940,9 @@ body {
     // eslint-disable-next-line no-script-url
     "javascript:"
   ];
-  function hasInvalidProtocol(location2) {
+  function hasInvalidProtocol(location) {
     try {
-      return invalidProtocols.includes(new URL(location2).protocol);
+      return invalidProtocols.includes(new URL(location).protocol);
     } catch {
       return false;
     }
@@ -16145,18 +16146,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     let locationFromContext = useLocation();
-    let location2;
+    let location;
     if (locationArg) {
       let parsedLocationArg = typeof locationArg === "string" ? parsePath(locationArg) : locationArg;
       invariant(
         parentPathnameBase === "/" || parsedLocationArg.pathname?.startsWith(parentPathnameBase),
         `When overriding the location using \`<Routes location>\` or \`useRoutes(routes, location)\`, the location pathname must begin with the portion of the URL pathname that was matched by all parent routes. The current pathname base is "${parentPathnameBase}" but pathname "${parsedLocationArg.pathname}" was given in the \`location\` prop.`
       );
-      location2 = parsedLocationArg;
+      location = parsedLocationArg;
     } else {
-      location2 = locationFromContext;
+      location = locationFromContext;
     }
-    let pathname = location2.pathname || "/";
+    let pathname = location.pathname || "/";
     let remainingPathname = pathname;
     if (parentPathnameBase !== "/") {
       let parentSegments = parentPathnameBase.replace(/^\//, "").split("/");
@@ -16175,11 +16176,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (ENABLE_DEV_WARNINGS) {
       warning(
         parentRoute || matches != null,
-        `No routes matched location "${location2.pathname}${location2.search}${location2.hash}" `
+        `No routes matched location "${location.pathname}${location.search}${location.hash}" `
       );
       warning(
         matches == null || matches[matches.length - 1].route.element !== void 0 || matches[matches.length - 1].route.Component !== void 0 || matches[matches.length - 1].route.lazy !== void 0,
-        `Matched leaf route at location "${location2.pathname}${location2.search}${location2.hash}" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page.`
+        `Matched leaf route at location "${location.pathname}${location.search}${location.hash}" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page.`
       );
     }
     let renderedMatches = _renderMatches(
@@ -16223,7 +16224,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               state: null,
               key: "default",
               mask: void 0,
-              ...location2
+              ...location
             },
             navigationType: "POP"
             /* Pop */
@@ -16912,7 +16913,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       )
     );
   }
-  function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, location2, mode) {
+  function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, location, mode) {
     let isNew2 = (match, index) => {
       if (!currentMatches[index]) return true;
       return match.route.id !== currentMatches[index].route.id;
@@ -16942,7 +16943,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         if (match.route.shouldRevalidate) {
           let routeChoice = match.route.shouldRevalidate({
             currentUrl: new URL(
-              location2.pathname + location2.search + location2.hash,
+              location.pathname + location.search + location.hash,
               window.origin
             ),
             currentParams: currentMatches[0]?.params || {},
@@ -17142,11 +17143,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     matches: nextMatches,
     ...linkProps
   }) {
-    let location2 = useLocation();
+    let location = useLocation();
     let { future } = useFrameworkContext();
     let { basename } = useDataRouterContext2();
     let dataHrefs = React8.useMemo(() => {
-      if (page === location2.pathname + location2.search + location2.hash) {
+      if (page === location.pathname + location.search + location.hash) {
         return [];
       }
       let url = singleFetchUrl(
@@ -17172,7 +17173,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       basename,
       future.v8_trailingSlashAwareDataRequests,
       page,
-      location2,
+      location,
       nextMatches
     ]);
     return /* @__PURE__ */ React8.createElement(React8.Fragment, null, dataHrefs.map((href) => /* @__PURE__ */ React8.createElement("link", { key: href, rel: "prefetch", as: "fetch", href, ...linkProps })));
@@ -17182,7 +17183,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     matches: nextMatches,
     ...linkProps
   }) {
-    let location2 = useLocation();
+    let location = useLocation();
     let { future, manifest, routeModules } = useFrameworkContext();
     let { basename } = useDataRouterContext2();
     let { loaderData, matches } = useDataRouterStateContext();
@@ -17192,10 +17193,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         nextMatches,
         matches,
         manifest,
-        location2,
+        location,
         "data"
       ),
-      [page, nextMatches, matches, manifest, location2]
+      [page, nextMatches, matches, manifest, location]
     );
     let newMatchesForAssets = React8.useMemo(
       () => getNewMatchesForLinks(
@@ -17203,13 +17204,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         nextMatches,
         matches,
         manifest,
-        location2,
+        location,
         "assets"
       ),
-      [page, nextMatches, matches, manifest, location2]
+      [page, nextMatches, matches, manifest, location]
     );
     let dataHrefs = React8.useMemo(() => {
-      if (page === location2.pathname + location2.search + location2.hash) {
+      if (page === location.pathname + location.search + location.hash) {
         return [];
       }
       let routesParams = /* @__PURE__ */ new Set();
@@ -17247,7 +17248,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       basename,
       future.v8_trailingSlashAwareDataRequests,
       loaderData,
-      location2,
+      location,
       manifest,
       newMatchesForData,
       nextMatches,
@@ -17348,13 +17349,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       let parsed = parseToInfo(to, basename);
       to = parsed.to;
       let href = useHref(to, { relative });
-      let location2 = useLocation();
+      let location = useLocation();
       let maskedHref = null;
       if (mask) {
         let resolved = resolveTo(
           mask,
           [],
-          location2.mask ? location2.mask.pathname : "/",
+          location.mask ? location.mask.pathname : "/",
           true
         );
         if (basename !== "/") {
@@ -17416,14 +17417,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ...rest
     }, ref) {
       let path = useResolvedPath(to, { relative: rest.relative });
-      let location2 = useLocation();
+      let location = useLocation();
       let routerState = React10.useContext(DataRouterStateContext);
       let { navigator: navigator2, basename } = React10.useContext(NavigationContext);
       let isTransitioning = routerState != null && // Conditional usage is OK here because the usage of a data router is static
       // eslint-disable-next-line react-hooks/rules-of-hooks
       useViewTransitionState(path) && viewTransition === true;
       let toPathname = navigator2.encodeLocation ? navigator2.encodeLocation(path).pathname : path.pathname;
-      let locationPathname = location2.pathname;
+      let locationPathname = location.pathname;
       let nextLocationPathname = routerState && routerState.navigation && routerState.navigation.location ? routerState.navigation.location.pathname : null;
       if (!caseSensitive) {
         locationPathname = locationPathname.toLowerCase();
@@ -17536,19 +17537,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     let remixContext = React10.useContext(FrameworkContext);
     let { basename } = React10.useContext(NavigationContext);
-    let location2 = useLocation();
+    let location = useLocation();
     let matches = useMatches();
     useScrollRestoration({ getKey, storageKey });
     let ssrKey = React10.useMemo(
       () => {
         if (!remixContext || !getKey) return null;
         let userKey = getScrollRestorationKey(
-          location2,
+          location,
           matches,
           basename,
           getKey
         );
-        return userKey !== location2.key ? userKey : null;
+        return userKey !== location.key ? userKey : null;
       },
       // Nah, we only need this the first time for the SSR render
       // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -17615,13 +17616,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     useTransitions
   } = {}) {
     let navigate = useNavigate();
-    let location2 = useLocation();
+    let location = useLocation();
     let path = useResolvedPath(to, { relative });
     return React10.useCallback(
       (event) => {
         if (shouldProcessLinkClick(event, target)) {
           event.preventDefault();
-          let replace2 = replaceProp !== void 0 ? replaceProp : createPath(location2) === createPath(path);
+          let replace2 = replaceProp !== void 0 ? replaceProp : createPath(location) === createPath(path);
           let doNavigate = () => navigate(to, {
             replace: replace2,
             mask,
@@ -17639,7 +17640,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       },
       [
-        location2,
+        location,
         navigate,
         path,
         replaceProp,
@@ -17708,9 +17709,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     invariant(routeContext, "useFormAction must be used inside a RouteContext");
     let [match] = routeContext.matches.slice(-1);
     let path = { ...useResolvedPath(action ? action : ".", { relative }) };
-    let location2 = useLocation();
+    let location = useLocation();
     if (action == null) {
-      path.search = location2.search;
+      path.search = location.search;
       let params = new URLSearchParams(path.search);
       let indexValues = params.getAll("index");
       let hasNakedIndexParam = indexValues.some((v) => v === "");
@@ -17731,23 +17732,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   var SCROLL_RESTORATION_STORAGE_KEY = "react-router-scroll-positions";
   var savedScrollPositions = {};
-  function getScrollRestorationKey(location2, matches, basename, getKey) {
+  function getScrollRestorationKey(location, matches, basename, getKey) {
     let key = null;
     if (getKey) {
       if (basename !== "/") {
         key = getKey(
           {
-            ...location2,
-            pathname: stripBasename(location2.pathname, basename) || location2.pathname
+            ...location,
+            pathname: stripBasename(location.pathname, basename) || location.pathname
           },
           matches
         );
       } else {
-        key = getKey(location2, matches);
+        key = getKey(location, matches);
       }
     }
     if (key == null) {
-      key = location2.key;
+      key = location.key;
     }
     return key;
   }
@@ -17764,7 +17765,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* UseScrollRestoration */
     );
     let { basename } = React10.useContext(NavigationContext);
-    let location2 = useLocation();
+    let location = useLocation();
     let matches = useMatches();
     let navigation = useNavigation();
     React10.useEffect(() => {
@@ -17776,7 +17777,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     usePageHide(
       React10.useCallback(() => {
         if (navigation.state === "idle") {
-          let key = getScrollRestorationKey(location2, matches, basename, getKey);
+          let key = getScrollRestorationKey(location, matches, basename, getKey);
           savedScrollPositions[key] = window.scrollY;
         }
         try {
@@ -17791,7 +17792,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           );
         }
         window.history.scrollRestoration = "auto";
-      }, [navigation.state, getKey, basename, location2, matches, storageKey])
+      }, [navigation.state, getKey, basename, location, matches, storageKey])
     );
     if (typeof document !== "undefined") {
       React10.useLayoutEffect(() => {
@@ -17809,7 +17810,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         let disableScrollRestoration = router?.enableScrollRestoration(
           savedScrollPositions,
           () => window.scrollY,
-          getKey ? (location22, matches2) => getScrollRestorationKey(location22, matches2, basename, getKey) : void 0
+          getKey ? (location2, matches2) => getScrollRestorationKey(location2, matches2, basename, getKey) : void 0
         );
         return () => disableScrollRestoration && disableScrollRestoration();
       }, [router, basename, getKey]);
@@ -17822,9 +17823,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           return;
         }
         try {
-          if (location2.hash) {
+          if (location.hash) {
             let el2 = document.getElementById(
-              decodeURIComponent(location2.hash.slice(1))
+              decodeURIComponent(location.hash.slice(1))
             );
             if (el2) {
               el2.scrollIntoView();
@@ -17834,7 +17835,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         } catch {
           warning(
             false,
-            `"${location2.hash.slice(
+            `"${location.hash.slice(
               1
             )}" is not a decodable element ID. The view will not scroll to it.`
           );
@@ -17843,7 +17844,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           return;
         }
         window.scrollTo(0, 0);
-      }, [location2, restoreScrollPosition, preventScrollReset]);
+      }, [location, restoreScrollPosition, preventScrollReset]);
     }
   }
   function usePageHide(callback, options) {
@@ -17878,11 +17879,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // ../../opt/files/kit/index.tsx
   var import_jsx_runtime26 = __toESM(require_jsx_runtime());
   function RouteBridge() {
-    const location2 = useLocation();
+    const location = useLocation();
     const navigate = useNavigate();
     (0, import_react29.useEffect)(() => {
-      window.instinctFile.route(location2.pathname + location2.search + location2.hash);
-    }, [location2]);
+      window.instinctFile.route(location.pathname + location.search + location.hash);
+    }, [location]);
     (0, import_react29.useEffect)(() => {
       const restore = (event) => navigate(event.detail, { replace: true });
       window.addEventListener("instinct-route", restore);
@@ -18164,16 +18165,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       answer: 'Players in a r/runescape thread (8 December 2026) report brand new accounts getting bans for rule breaking or real-world trading soon after they were created, including ironman accounts with only a few hours played. Jagex\u2019s support article "Appeal an offence" says you can appeal an offence twice, that your first two appeals are each manually reviewed by a JMod, and that you get an email outlining the decision and its reasoning. If both appeals are denied, the case is closed. The appeal form on that article gives a response ETA of up to 7 days.'
     },
     {
-      id: 47,
-      added: "2026-12-08",
-      sourceLabel: "Reddit",
-      sourceUrl: "https://www.reddit.com/r/runescape/comments/1yfvrkr/update_to_revolution_actually_made_it_worse_when/",
-      date: "2026-12-08",
-      category: "Combat",
-      question: "After the 8 December update, abilities I fire while running or surging do not land on the target.",
-      answer: 'Players in a r/runescape thread (8 December 2026), posted right after the update, report that abilities fired while running or surging, defensives included, are used but do not land on the target. Jagex\u2019s u/JagexPigeon replied in that thread: "We\u2019re looking into this ASAP and are looking to get a hotfix out to resolve it." No official fix or workaround has been announced since; this was checked on 14 December 2026.'
-    },
-    {
       id: 48,
       added: "2026-12-08",
       sourceLabel: "Wiki",
@@ -18361,191 +18352,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   };
   var hasNew = stuckItems2.some(isNew);
   var rankOf = (id2) => stuckItems2.findIndex((i) => i.id === id2) + 1;
-  var RS3C = (function() {
-    var A2 = "https://abacus.jasoncameron.dev", NS = "almo-s-rs3-tools";
-    var WRITE_SHARED = /(^|\.)github\.io$/.test(location.hostname);
-    var WNS = WRITE_SHARED ? NS : "almo-s-rs3-tools-hosted";
-    var B2 = "https://countapi.mileshilliard.com/api/v1", BP = "almo-rs3-tools-";
-    var STORE = "rs3counts.v1", OWNER = "rs3owner.v1", TIMEOUT = 3500;
-    function race(p) {
-      return Promise.race([p, new Promise(function(res) {
-        setTimeout(function() {
-          res(null);
-        }, TIMEOUT);
-      })]);
-    }
-    function readStore() {
-      try {
-        return JSON.parse(window.localStorage.getItem(STORE) || "{}") || {};
-      } catch (e2) {
-        return {};
-      }
-    }
-    function writeStore(o) {
-      try {
-        window.localStorage.setItem(STORE, JSON.stringify(o));
-      } catch (e2) {
-      }
-    }
-    function num(j) {
-      if (!j) return null;
-      var v = j.value;
-      if (typeof v === "string") v = parseInt(v, 10);
-      return typeof v === "number" && isFinite(v) && v >= 0 ? v : null;
-    }
-    function getJSON(u) {
-      return race(fetch(u, { cache: "no-store" }).then(function(r) {
-        return r.ok ? r.json() : null;
-      }).catch(function() {
-        return null;
-      }));
-    }
-    function getA(k3) {
-      return getJSON(A2 + "/get/" + NS + "/" + encodeURIComponent(k3)).then(num);
-    }
-    function getB(k3) {
-      return getJSON(B2 + "/get/" + encodeURIComponent(BP + k3)).then(num);
-    }
-    function hitA(k3) {
-      return race(fetch(A2 + "/hit/" + WNS + "/" + encodeURIComponent(k3), { cache: "no-store" }).then(function(r) {
-        return r.ok;
-      }).catch(function() {
-        return false;
-      }));
-    }
-    function hitB(k3) {
-      if (!WRITE_SHARED) return Promise.resolve(false);
-      return race(fetch(B2 + "/hit/" + encodeURIComponent(BP + k3), { cache: "no-store" }).then(function(r) {
-        return r.ok;
-      }).catch(function() {
-        return false;
-      }));
-    }
-    function hit(k3) {
-      hitA(k3);
-      hitB(k3);
-      return Promise.resolve(true);
-    }
-    function best(a, b, k3) {
-      var live = null, s = readStore(), old = s[k3];
-      if (typeof a === "number") live = a;
-      if (typeof b === "number" && (live === null || b > live)) live = b;
-      if (live !== null) {
-        if (s[k3] !== live) {
-          s[k3] = live;
-          writeStore(s);
-        }
-        return live;
-      }
-      return typeof old === "number" ? old : 0;
-    }
-    function get(k3) {
-      return Promise.all([getA(k3), getB(k3)]).then(function(r) {
-        return best(r[0], r[1], k3);
-      }).catch(function() {
-        return best(null, null, k3);
-      });
-    }
-    function claim(k3) {
-      return Promise.all([getA(k3), getB(k3)]).then(function(r) {
-        return typeof r[0] === "number" && r[0] > 0 || typeof r[1] === "number" && r[1] > 0;
-      }).catch(function() {
-        return false;
-      });
-    }
-    function fp() {
-      var s = "unknown";
-      try {
-        var n = navigator;
-        s = [
-          n.userAgent,
-          n.language,
-          n.platform,
-          n.hardwareConcurrency,
-          n.maxTouchPoints,
-          screen.width,
-          screen.height,
-          screen.colorDepth,
-          window.devicePixelRatio,
-          Intl.DateTimeFormat().resolvedOptions().timeZone
-        ].join("|");
-      } catch (e2) {
-      }
-      var h2 = 2166136261;
-      for (var i = 0; i < s.length; i++) {
-        h2 ^= s.charCodeAt(i);
-        h2 = Math.imul(h2, 16777619) >>> 0;
-      }
-      return ("0000000" + h2.toString(16)).slice(-8);
-    }
-    function mode() {
-      var src = "";
-      try {
-        src += " " + String(window.instinctFile && window.instinctFile.initialRoute || "");
-      } catch (e2) {
-      }
-      try {
-        src += " " + window.location.href;
-      } catch (e2) {
-      }
-      try {
-        src += " " + decodeURIComponent(window.location.hash || "");
-      } catch (e2) {
-      }
-      try {
-        src += " " + document.referrer;
-      } catch (e2) {
-      }
-      if (/[?&\/#]owner=1\b|[?&\/#]me=1\b/.test(src)) return "owner";
-      if (/[?&\/#]t=1\b|[#\/]t\b(?!=)/.test(src)) return "test";
-      return "";
-    }
-    function ownerMarked() {
-      var g = [function() {
-        return window.localStorage;
-      }, function() {
-        return window.sessionStorage;
-      }];
-      for (var i = 0; i < g.length; i++) {
-        try {
-          if (g[i]().getItem(OWNER) === "1") return true;
-        } catch (e2) {
-        }
-      }
-      return false;
-    }
-    function setOwner() {
-      var g = [function() {
-        return window.localStorage;
-      }, function() {
-        return window.sessionStorage;
-      }];
-      for (var i = 0; i < g.length; i++) {
-        try {
-          g[i]().setItem(OWNER, "1");
-          return;
-        } catch (e2) {
-        }
-      }
-    }
-    function track(key) {
-      var m = mode();
-      if (m === "test") {
-        hit(key + "-test");
-        return;
-      }
-      if (m === "owner") {
-        setOwner();
-        hit("owner-" + fp());
-        return;
-      }
-      if (ownerMarked()) return;
-      claim("owner-" + fp()).then(function(c) {
-        if (!c) hit(key);
-      });
-    }
-    return { hit, get, claim, track, fp };
-  })();
+  var VISIT_API = "https://abacus.jasoncameron.dev";
+  var VISIT_NS = "almo-s-rs3-tools";
   var visitCounted = false;
   function visitMode() {
     let src = "";
@@ -18589,14 +18397,30 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return saved === "me" || saved === "test" ? saved : "";
   }
   function useVisitCount(pageKey) {
+    const [count, setCount] = (0, import_react30.useState)(null);
     (0, import_react30.useEffect)(() => {
+      let cancelled = false;
       const first = !visitCounted;
       visitCounted = true;
       const mode = visitMode();
       const key = mode === "me" ? pageKey + "-me" : mode === "test" ? pageKey + "-test" : pageKey;
-      if (first) RS3C.hit(key);
+      const url = VISIT_API + (first ? "/hit/" : "/get/") + VISIT_NS + "/" + key;
+      const attempt = (retriesLeft) => {
+        fetch(url, { cache: "no-store" }).then((r) => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        }).then((j) => {
+          if (!cancelled && j && typeof j.value === "number") setCount(j.value);
+        }).catch(() => {
+          if (!cancelled && retriesLeft > 0) setTimeout(() => attempt(retriesLeft - 1), 2500);
+        });
+      };
+      attempt(2);
+      return () => {
+        cancelled = true;
+      };
     }, [pageKey]);
-    return null;
+    return count;
   }
   function VisitBadge({ pageKey }) {
     useVisitCount(pageKey);
