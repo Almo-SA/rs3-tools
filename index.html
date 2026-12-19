@@ -18067,13 +18067,13 @@ var TOOLS = [
     { key: "banana", icon: banana_default, name: "Ifaba and the banana of knowledge", desc: "The medium farm request that drops the left or right banana: where Ifaba stands, what he asks for, and the 1 in 100 drop, left or right. Checked against the wiki", url: "ifaba.html", cta: "Open tool" },
     { key: "money", icon: money_default, name: "Money making: top and bottom 20", desc: "Money-making methods ranked by profit per hour at a dated price snapshot: the 20 best and the 20 worst, members and free-to-play, with the machine jobs on a separate block showing profit per batch", url: "money-making.html", cta: "Open tool" }
   ];
-  var YT_STATS_DATE = "17 December 2026";
+  var YT_STATS_DATE = "20 December 2026";
   var YT_STATS = {
-    "AjfHUfQShmY": { views: 6, dur: "0:57" },
-    "xHkbjB8tVK4": { views: 136, dur: "0:29" },
-    "G0Dz0jsZSsI": { views: 594, dur: "5:01" },
-    "4r3F187JkPw": { views: 307, dur: "5:28" },
-    "Z3hHt_EUZEc": { views: 218, dur: "0:59" }
+    "roMfL3ut2wE": { views: 184, dur: "0:56" },
+    "w0zOF3wYBvQ": { views: 274, dur: "0:39" },
+    "AjfHUfQShmY": { views: 180, dur: "0:57" },
+    "xHkbjB8tVK4": { views: 187, dur: "0:29" },
+    "G0Dz0jsZSsI": { views: 649, dur: "5:01" }
   };
   function videoId(url) {
     try {
@@ -18084,11 +18084,11 @@ var TOOLS = [
     }
   }
   var YT_VIDEOS = [
+    { id: "roMfL3ut2wE", title: "RS3 money making ranked: 297M/hr down to 3K/hr", url: "https://www.youtube.com/shorts/roMfL3ut2wE", short: true, date: "Dec 18, 2026" },
+    { id: "w0zOF3wYBvQ", title: "RS3 Black Partyhat — 2 Draws Left, Here's How To Enter", url: "https://www.youtube.com/shorts/w0zOF3wYBvQ", short: true, date: "Dec 17, 2026" },
     { id: "AjfHUfQShmY", title: "Grandmaster Clues arrive January 2027 — everything Jagex announced", url: "https://www.youtube.com/shorts/AjfHUfQShmY", short: true, date: "Dec 17, 2026" },
     { id: "xHkbjB8tVK4", title: "Every RS3 Reset in One Page (Free Tools, No Sign-In)", url: "https://www.youtube.com/shorts/xHkbjB8tVK4", short: true, date: "Dec 16, 2026" },
-    { id: "G0Dz0jsZSsI", title: "RS3 Christmas 2026 Event Guide - The Lazy Route to the White Santa Hat", url: "https://www.youtube.com/watch?v=G0Dz0jsZSsI", short: false, date: "Dec 9, 2026" },
-    { id: "4r3F187JkPw", title: "How I Pay for 20 Bonds a Year in RuneScape 3 (No Real Money)", url: "https://www.youtube.com/watch?v=4r3F187JkPw", short: false, date: "Dec 7, 2026" },
-    { id: "Z3hHt_EUZEc", title: "Every RS3 Clue Scroll Method in 1 Minute (Free Page)", url: "https://www.youtube.com/shorts/Z3hHt_EUZEc", short: true, date: "Dec 2, 2026" }
+    { id: "G0Dz0jsZSsI", title: "RS3 Christmas 2026 Event Guide - The Lazy Route to the White Santa Hat", url: "https://www.youtube.com/watch?v=G0Dz0jsZSsI", short: false, date: "Dec 9, 2026" }
   ];
   var VISIT_API = "https://abacus.jasoncameron.dev";
   var VISIT_NS = "almo-s-rs3-tools";
@@ -18299,15 +18299,15 @@ var TOOLS = [
       (async () => {
         try {
           const j = await (window.RS3C ? window.RS3C.live() : Promise.resolve(null));
-          let v = YT_VIDEOS;
-          if (j && j.videos && j.videos.length) {
-            j.videos.forEach((x) => {
-              YT_STATS[x.id] = { views: x.views, dur: x.dur };
-            });
-            if (j.read) YT_STATS_DATE = j.read;
-            v = j.videos;
+          if (!(j && j.videos && j.videos.length)) {
+            if (!cancelled) setFailed(true);
+            return;
           }
-          if (!cancelled) setVideos(v);
+          j.videos.forEach((x) => {
+            YT_STATS[x.id] = { views: x.views, dur: x.dur };
+          });
+          if (j.read) YT_STATS_DATE = j.read;
+          if (!cancelled) setVideos(j.videos);
         } catch (e2) {
           if (!cancelled) setFailed(true);
         }
@@ -18355,6 +18355,7 @@ var TOOLS = [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "stuck-credit-img", src: almo_avatar_default, alt: "Almo S", width: 48, height: 48 }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "stuck-credit-text", children: "Made by Almo S" })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "hub-checked", style: { display: "block", marginTop: "6px", fontSize: "11px", opacity: 0.65, textAlign: "center" }, children: "Checked 19 Dec 2026" }),
       open && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "stuck-modal", role: "dialog", "aria-label": "About Almo S", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "stuck-modal-card", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "stuck-modal-img", src: almo_big_default, alt: "Almo S, my RuneScape 3 character" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "stuck-modal-name", children: "Almo S" }),
