@@ -18240,15 +18240,9 @@ var TOOLS = [
     const total = hub + tools;
     if (total <= 100) return null;
     const line = { fontSize: "13px", letterSpacing: "0.06em", color: "#d9b45b", opacity: 0.95 };
+    // one public number only: the total. The hub and tool subtotals stay in the counts
+    // object for the counting logic, but nothing renders them.
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { style: { margin: "10px 0 4px", textAlign: "center" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { style: line, children: [
-        "Hub visits: ",
-        hub.toLocaleString("en-US")
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { style: line, children: [
-        "Tool visits: ",
-        tools.toLocaleString("en-US")
-      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { style: { ...line, fontWeight: 700 }, children: [
         "Total: ",
         total.toLocaleString("en-US")
@@ -18372,8 +18366,7 @@ var TOOLS = [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "hub-body", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "hub-name", dir: "ltr", children: "Helping Hand (Umi port)" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "hub-desc", children: "Cheat sheet for the port event: the worker's line, Umi's hint, and the item to hand over" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "hub-go", children: "Open card \u2192" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Visits, { n })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "hub-go", children: "Open card \u2192" })
       ] })
     ] });
   }
@@ -18402,8 +18395,7 @@ var TOOLS = [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "hub-go", children: [
               t.cta,
               " \u2192"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Visits, { n: visits ? visits.counts[t.key] : void 0 })
+            ] })
           ] })
         ] }, t.name)),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(HelpingHand, { n: visits ? visits.counts.umi : void 0 })
