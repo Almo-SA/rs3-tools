@@ -18261,6 +18261,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var VISIT_API = "https://abacus.jasoncameron.dev";
   var VISIT_NS = "almo-s-rs3-tools";
   var visitCounted = false;
+  function ownerFlagSet() {
+    var g = [function () { return window.localStorage; }, function () { return window.sessionStorage; }];
+    for (var i = 0; i < g.length; i++) { try { if (g[i]().getItem("rs3owner.v1") === "1") return true; } catch (e2) { } }
+    return false;
+  }
+  function setOwnerFlag() {
+    var g = [function () { return window.localStorage; }, function () { return window.sessionStorage; }];
+    for (var i = 0; i < g.length; i++) { try { g[i]().setItem("rs3owner.v1", "1"); return; } catch (e2) { } }
+  }
   function urlMark() {
     let src = "";
     try {
@@ -18271,7 +18280,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       src += " " + decodeURIComponent(window.location.hash || "");
     } catch (e2) {
     }
-    if (/[?&]owner=1\b|[?&]me=1\b/.test(src)) return "me";
+    if (/[?&]owner=1\b|[?&]me=1\b/.test(src)) { setOwnerFlag(); return "owner"; }
     if (/[?&]t=1\b/.test(src)) return "test";
     return "";
   }
@@ -18321,14 +18330,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         void hitKey(pageKey + "-test");
         return;
       }
-      if (mark === "me" || isOwner || saved === "me") {
-        if ((mark === "me" || isOwner) && st3 && st3.ready && saved !== "me") {
+      if (mark === "owner" || ownerFlagSet() || isOwner || saved === "me") {
+        if ((mark === "owner" || isOwner) && st3 && st3.ready && saved !== "me") {
           try {
             setSaved("me");
           } catch (e2) {
           }
         }
-        if (mark === "me" || isOwner) void hitKey("owner-" + fp);
+        if (mark === "owner" || isOwner) void hitKey("owner-" + fp);
         return;
       }
       void hasOwnerClaim(fp).then((claimed) => {

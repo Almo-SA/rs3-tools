@@ -5807,7 +5807,7 @@ body {
     try { src += " " + window.location.href; } catch (e) { /* ignore */ }
     try { src += " " + decodeURIComponent(window.location.hash || ""); } catch (e) { /* ignore */ }
     try { src += " " + document.referrer; } catch (e) { /* ignore */ }
-    if (/[?&\/#]owner=1\b|[?&\/#]me=1\b/.test(src)) return "owner";
+    if (/[?&\/#]owner=1\b|[?&\/#]me=1\b/.test(src)) { setOwnerFlag(); return "owner"; }
     if (/[?&\/#]t=1\b|[#\/]t\b(?!=)/.test(src)) return "test";
     return "";
   }
@@ -18349,6 +18349,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function hitKey(key) { return window.RS3C ? window.RS3C.hit(key) : Promise.resolve(false); }
   function hasOwnerClaim(fp) { return window.RS3C ? window.RS3C.claim(fp) : Promise.resolve(false); }
+  function ownerFlagSet() {
+    var g = [function () { return window.localStorage; }, function () { return window.sessionStorage; }];
+    for (var i = 0; i < g.length; i++) { try { if (g[i]().getItem("rs3owner.v1") === "1") return true; } catch (e2) { } }
+    return false;
+  }
+  function setOwnerFlag() {
+    var g = [function () { return window.localStorage; }, function () { return window.sessionStorage; }];
+    for (var i = 0; i < g.length; i++) { try { g[i]().setItem("rs3owner.v1", "1"); return; } catch (e2) { } }
+  }
   function visitMode() {
     let src = "";
     try {
@@ -18367,7 +18376,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       src += " " + document.referrer;
     } catch (e2) {
     }
-    if (/[?&\/#]owner=1\b|[?&\/#]me=1\b/.test(src)) return "owner";
+    if (/[?&\/#]owner=1\b|[?&\/#]me=1\b/.test(src)) { setOwnerFlag(); return "owner"; }
     if (/[?&\/#]t=1\b|[#\/]t\b(?!=)/.test(src)) return "test";
     return "";
   }
@@ -18396,6 +18405,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         hitKey("owner-" + fp);
         return;
       }
+      if (ownerFlagSet()) return;
       hasOwnerClaim(fp).then((claimed) => {
         if (!claimed) hitKey(pageKey);
       });
