@@ -18752,10 +18752,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/App.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var API = "https://api.w60pengu.in/locations";
+  var SNAPSHOT = "penguins.json";
   var FEED_ROUTES = [
     { name: "direct", make: () => API, wrap: false, timeout: 8e3 },
+    { name: "jina", make: (bust) => "https://r.jina.ai/" + API + "?_=" + bust, wrap: false, slice: true, timeout: 12e3 },
     { name: "allorigins", make: (bust) => "https://api.allorigins.win/get?url=" + encodeURIComponent(API + "?_=" + bust), wrap: true, timeout: 25e3 },
-    { name: "codetabs", make: (bust) => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(API + "?_=" + bust), wrap: false, timeout: 1e4 }
+    { name: "codetabs", make: (bust) => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(API + "?_=" + bust), wrap: false, timeout: 1e4 },
+    { name: "snapshot", make: (bust) => SNAPSHOT + "?_=" + bust, wrap: false, snapshot: true, timeout: 8e3 }
   ];
   var preferredRoute = 0;
   async function fetchFeed() {
@@ -18774,11 +18777,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           clearTimeout(timer);
         }
         if (!res.ok) throw new Error("HTTP " + res.status);
-        let json = await res.json();
-        if (r.wrap) json = JSON.parse(String(json.contents || ""));
+        let json;
+        if (r.slice) {
+          const txt = await res.text();
+          const at = txt.indexOf("{");
+          json = JSON.parse(at >= 0 ? txt.slice(at) : txt);
+        } else {
+          json = await res.json();
+          if (r.wrap) json = JSON.parse(String(json.contents || ""));
+        }
         if (!json || typeof json !== "object" || !json["1"]) throw new Error("empty");
-        preferredRoute = i;
-        return { json, route: r.name };
+        if (!r.snapshot) preferredRoute = i;
+        return { json, route: r.name, snapshot: !!r.snapshot };
       } catch (e2) {
         lastErr = e2;
       }
@@ -18975,6 +18985,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [failed, setFailed] = (0, import_react30.useState)(false);
     const [ready, setReady] = (0, import_react30.useState)(false);
     const [route, setRoute] = (0, import_react30.useState)("");
+    const [fromSnapshot, setFromSnapshot] = (0, import_react30.useState)(false);
     const [savedState, setSavedState, saved] = yl("rs3peng-done.v1", { week: weekStamp(), done: [] });
     const doneSet = (0, import_react30.useMemo)(() => {
       const st3 = savedState && savedState.week === weekStamp() ? savedState : { week: weekStamp(), done: [] };
@@ -18995,12 +19006,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         if (loadingRef.current) return;
         loadingRef.current = true;
         try {
-          const { json, route: route2 } = await fetchFeed();
+          const { json, route: route2, snapshot } = await fetchFeed();
           if (!cancelled) {
             setData(json);
             setFetchedAt(/* @__PURE__ */ new Date());
             setFailed(false);
             setRoute(route2);
+            setFromSnapshot(!!snapshot);
             setReady(true);
           }
         } catch (e2) {
@@ -19114,6 +19126,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         "Live feed unreachable on this device - locations below are from ",
         dataStamp,
         ", not live. Retrying every 30s; check your internet connection."
+      ] }),
+      !failed && fromSnapshot && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "rs3-fail", children: [
+        "Live feed unreachable on this device - showing the saved copy, last updated ",
+        dataStamp,
+        ". Retrying every 30s."
       ] }),
       !ready && !failed ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "rs3-checking", role: "status", "aria-live": "polite", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "rs3-spin", "aria-hidden": "true" }),
