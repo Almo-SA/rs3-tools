@@ -18323,6 +18323,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       category: "Lag and performance",
       question: "The game runs at a very low frame rate on Linux with an NVIDIA card.",
       answer: "Jagex\u2019s 15 December 2026 post on the Linux Launcher Beta says the game can fall back to software rather than hardware rendering on NVIDIA setups using Wayland, because the client is not detecting the GPU, which results in software rendering and very low frame rates. The post gives this workaround: in ~/.local/share/applications/ copy the launcher\u2019s jagex-launcher.desktop file, rename the copy to jagex-launcher-zink.desktop, set its Name= line to Jagex Launcher (Zink), add env MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink to the start of its Exec= line, save the file, fully quit any running launcher, then open the new shortcut and play. Jagex adds that you should not edit the original shortcut because the launcher rewrites it every time it starts, that only one launcher can run at a time, and that the Exec= line needs updating if the launcher file moves or is renamed after an update or reinstall. The same post says the launcher is a beta tested mainly on up-to-date Ubuntu installations, and that Jagex will triage and tackle Linux issues such as the NVIDIA and Wayland one in 2027."
+    },
+    {
+      id: 66,
+      added: "2026-12-21",
+      sourceLabel: "Wiki",
+      sourceUrl: "https://runescape.wiki/w/Capes_of_Accomplishment",
+      date: "2026-12-12",
+      category: "Gameplay",
+      question: "I cannot switch my skillcape back to the retro design any more.",
+      answer: "The RuneScape Wiki's Capes of Accomplishment page says the capes were graphically updated again on 21 September 2026 to designs more faithful to their original appearance, and that with that update the ability to toggle retro skillcapes was removed. The same page says the toggle was added on 7 April 2015 and was done by talking to any of the masters, which is why the masters no longer offer it."
     }
   ];
 
