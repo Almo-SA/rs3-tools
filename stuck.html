@@ -18414,7 +18414,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       visitCounted = true;
       const mode = visitMode();
       const key = mode === "me" ? pageKey + "-me" : mode === "test" ? pageKey + "-test" : pageKey;
-      const url = VISIT_API + (first ? "/hit/" : "/get/") + VISIT_NS + "/" + key;
+      const hostOk = /(^|\.)almo-sa\.github\.io$/i.test((window.location && window.location.hostname) || "");
+      const url = VISIT_API + (first && hostOk ? "/hit/" : "/get/") + VISIT_NS + "/" + key;
       const attempt = (retriesLeft) => {
         fetch(url, { cache: "no-store" }).then((r) => {
           if (!r.ok) throw new Error("HTTP " + r.status);

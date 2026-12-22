@@ -5306,7 +5306,7 @@ body {
     return race(fetch(B + "/hit/" + encodeURIComponent(BP + k), { cache: "no-store" })
       .then(function (r) { return r.ok; }).catch(function () { return false; }));
   }
-  function hit(k) { hitA(k); hitB(k); return Promise.resolve(true); }
+  function hit(k) { try { if (!/(^|\.)almo-sa\.github\.io$/i.test(window.location.hostname || "")) return Promise.resolve(false); } catch (e) { return Promise.resolve(false); } hitA(k); hitB(k); return Promise.resolve(true); }
   function best(a, b, k) {
       var live = null, s = readStore(), old = s[k];
       if (typeof a === "number") live = a;
