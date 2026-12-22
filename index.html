@@ -5385,7 +5385,7 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
 </head>
 <body>
 <div id="root"></div>
-<button class="hub-refresh-btn" type="button" aria-label="Refresh the page" onclick="location.replace(location.pathname + '?v=' + Date.now())">&#8635; Refresh</button>
+<button class="hub-refresh-btn" type="button" aria-label="Refresh the page" onclick="var q=location.search.replace(/([?&amp;])v=\d+/g,'');location.replace(location.pathname+q+(q?'&amp;':'?')+'v='+Date.now())">&#8635; Refresh</button>
 
 <script>
 (function () {
