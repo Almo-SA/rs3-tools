@@ -17999,6 +17999,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       added: "2026-12-01",
       sourceLabel: "Sent to us",
       sourceUrl: "https://support.runescape.com/hc/en-gb/articles/53510390987409--28-NOV-Act-Keep-Your-Account-Safe",
+      source2Label: "Jagex news, 17 November 2026",
+      source2Url: "https://rs.runescape.com/news/19709-jagex-accounts-now-required---heres-what-to-do",
       date: "2026-12-01",
       category: "Your account",
       question: "I log in with my email and password. Do I have a Jagex account, and do I need to change my password after the 28 November downtime?",
@@ -18584,6 +18586,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             item.date ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
               " \xB7 ",
               fmtDate(item.date)
+            ] }) : null,
+            item.source2Url ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+              " \xB7 ",
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(rn, { href: item.source2Url, children: item.source2Label })
             ] }) : null
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "stuck-question", dir: "ltr", children: item.question }),
