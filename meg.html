@@ -18556,6 +18556,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function hitKey(key) { return window.RS3C ? window.RS3C.hit(key) : Promise.resolve(false); }
   function hasOwnerClaim(fp) { return window.RS3C ? window.RS3C.claim(fp) : Promise.resolve(false); }
+  function stripOwnerParams() {
+    try {
+      const u = new URL(window.location.href);
+      let changed = false;
+      ["me", "owner"].forEach((k3) => {
+        if (u.searchParams.has(k3)) {
+          u.searchParams.delete(k3);
+          changed = true;
+        }
+      });
+      if (changed) window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e2) {
+    }
+  }
   function useVisitTracker(pageKey) {
     const ctx = Dt();
     const [saved, setSaved, st3] = yl("visitor-role.v2", "public");
@@ -18569,6 +18583,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (!ready && !timedOut || visitCounted) return;
       visitCounted = true;
       const mark = urlMark();
+      stripOwnerParams();
       const isOwner = !!(ctx && ctx.isOwnerUser);
       const fp = deviceMark();
       if (mark === "test") {
@@ -18587,6 +18602,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       void hasOwnerClaim(fp).then((claimed) => {
         if (claimed) {
+          setOwnerMark(true);
           if (st3 && st3.ready) {
             try {
               setSaved("me");
@@ -18594,7 +18610,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             }
           }
         } else {
-          void hitKey(pageKey);
+          let seen = false;
+          try {
+            seen = window.sessionStorage.getItem("rs3seen:" + pageKey) === "1";
+          } catch (e2) {
+          }
+          if (!seen) {
+            try {
+              window.sessionStorage.setItem("rs3seen:" + pageKey, "1");
+            } catch (e2) {
+            }
+            void hitKey(pageKey);
+          }
         }
       });
     }, [ready, timedOut]);

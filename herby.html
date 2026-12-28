@@ -18381,6 +18381,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (/[?&\/#]t=1\b|[#\/]t\b(?!=)/.test(src)) return "test";
     return "";
   }
+  function stripOwnerParams() {
+    try {
+      const u = new URL(window.location.href);
+      let changed = false;
+      ["me", "owner"].forEach((k3) => {
+        if (u.searchParams.has(k3)) {
+          u.searchParams.delete(k3);
+          changed = true;
+        }
+      });
+      if (changed) window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e2) {
+    }
+  }
   function VisitTracker({ pageKey }) {
     const ctx = Dt();
     const [timedOut, setTimedOut] = (0, import_react30.useState)(false);
@@ -18393,6 +18407,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (!ready && !timedOut || visitCounted) return;
       visitCounted = true;
       const mode = visitMode();
+      stripOwnerParams();
       const fp = deviceMark();
       if (mode === "test") {
         hitKey(pageKey + "-test");
@@ -18408,7 +18423,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       if (ownerFlagSet()) return;
       hasOwnerClaim(fp).then((claimed) => {
-        if (!claimed) hitKey(pageKey);
+        if (claimed) { setOwnerFlag(); return; }
+        let seen = false;
+        try {
+          seen = window.sessionStorage.getItem("rs3seen:" + pageKey) === "1";
+        } catch (e2) {
+        }
+        if (!seen) {
+          try {
+            window.sessionStorage.setItem("rs3seen:" + pageKey, "1");
+          } catch (e2) {
+          }
+          hitKey(pageKey);
+        }
       });
     }, [ready, timedOut]);
     return null;
