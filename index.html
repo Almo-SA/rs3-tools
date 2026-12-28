@@ -5381,6 +5381,128 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
   -webkit-tap-highlight-color: transparent;
 }
 .hub-refresh-btn:active { transform: scale(.97); }
+
+/* hub feedback box (added Dec 2026) */
+.fb-hint {
+  display: block;
+  font-size: 13px;
+  color: #8a8172;
+  text-decoration: none;
+  padding: 0 2px;
+  margin-top: -6px;
+}
+.fb-hint:hover {
+  color: #b9ad92;
+  text-decoration: underline;
+}
+.fb-box {
+  background: linear-gradient(180deg, #2b3036 0%, #1e2227 100%);
+  border: 2px solid #8a6d2f;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #14110a, inset 0 0 0 3px #4a3a1a, 0 3px 10px rgba(0, 0, 0, .5);
+  color: #f2e6c9;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  scroll-margin-top: 12px;
+}
+.fb-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5d37a;
+  line-height: 1.3;
+}
+.fb-text {
+  width: 100%;
+  box-sizing: border-box;
+  background: #22262a;
+  color: #f2e6c9;
+  border: 1px solid #6f6a5c;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  resize: none;
+  min-height: 40px;
+}
+.fb-text:focus {
+  outline: none;
+  border-color: #c9a24a;
+}
+.fb-starrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: -2px;
+}
+.fb-starlabel {
+  font-size: 12px;
+  color: #9a9285;
+}
+.fb-stars {
+  display: flex;
+  gap: 0;
+  margin-left: -4px;
+}
+.fb-star {
+  background: none;
+  border: 0;
+  padding: 0 4px;
+  font-size: 20px;
+  line-height: 1.1;
+  color: #8a8375;
+  cursor: pointer;
+}
+.fb-star.on {
+  color: #f5d37a;
+  text-shadow: 0 0 8px rgba(245, 190, 80, .45);
+}
+.fb-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 36px;
+}
+.fb-send {
+  background: linear-gradient(180deg, #f5d37a, #c9a24a);
+  color: #1a1306;
+  font-family: inherit;
+  font-weight: 700;
+  border: 2px solid #5a4318;
+  border-radius: 4px;
+  padding: 7px 18px;
+  font-size: 14px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.fb-send:disabled {
+  opacity: .5;
+  cursor: default;
+}
+.fb-ok {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9bd89b;
+}
+.fb-err {
+  font-size: 13px;
+  color: #e8a0a0;
+}
+.fb-hp {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
@@ -18176,6 +18298,13 @@ var TOOLS = [
     } catch (e2) {
     }
   }
+  function toolHref(u) {
+    try {
+      if (ownerMarked()) return u + (u.indexOf("?") >= 0 ? "&" : "?") + "me=1";
+    } catch (e2) {
+    }
+    return u;
+  }
   function useVisitTracker(pageKey) {
     const ctx = Dt();
     const [saved, setSaved, st3] = yl("visitor-role.v2", "public");
@@ -18231,13 +18360,6 @@ var TOOLS = [
         }
       });
     }, [ready, timedOut]);
-  }
-  function toolHref(u) {
-    try {
-      if (ownerMarked()) return u + (u.indexOf("?") >= 0 ? "&" : "?") + "me=1";
-    } catch (e2) {
-    }
-    return u;
   }
   var TOOL_KEYS = [...TOOLS.map((t) => t.key), "umi"];
   var TOTAL_KEYS = ["hub", ...TOOL_KEYS];
@@ -18405,6 +18527,104 @@ var TOOLS = [
       ] })
     ] });
   }
+  var FB_HOSTS = ["https://ntfy.mzte.de", "https://ntfy.adminforge.de", "https://ntfy.envs.net"];
+  var FB_TOPIC = "/rs3hub-fb-0c965ec4a0935b6b0a59";
+  var FB_SHOW_RATING = true;
+  function FeedbackBox() {
+    const [rating, setRating] = (0, import_react30.useState)(0);
+    const [text, setText] = (0, import_react30.useState)("");
+    const [honey, setHoney] = (0, import_react30.useState)("");
+    const [status, setStatus] = (0, import_react30.useState)("idle");
+    const [err, setErr] = (0, import_react30.useState)("");
+    const send = async () => {
+      if (status === "sending") return;
+      const body = text.trim();
+      if (honey) {
+        setStatus("sent");
+        setText("");
+        return;
+      }
+      if (body.length < 3) {
+        setErr("Please write a few words first.");
+        return;
+      }
+      let last = 0;
+      let dayCount = 0;
+      const dayKey = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+      try {
+        last = Number(localStorage.getItem("rs3fb-last") || 0);
+        dayCount = Number(localStorage.getItem("rs3fb-day-" + dayKey) || 0);
+      } catch (e2) {
+      }
+      if (last && Date.now() - last < 6e4) {
+        setErr("Please wait a minute before sending again.");
+        return;
+      }
+      if (dayCount >= 8) {
+        setErr("That is a lot for one day. Please try again tomorrow.");
+        return;
+      }
+      setErr("");
+      setStatus("sending");
+      const payload = "[hub feedback] useful=" + (rating ? rating + "/5" : "none") + " page=hub\n" + body.slice(0, 500);
+      let sent = false;
+      for (const host of FB_HOSTS) {
+        try {
+          const r = await fetch(host + FB_TOPIC, { method: "POST", body: payload });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          sent = true;
+          break;
+        } catch (e2) {
+        }
+      }
+      if (!sent) {
+        setStatus("idle");
+        setErr("Could not send. Check your connection and press Send again.");
+        return;
+      }
+      try {
+        localStorage.setItem("rs3fb-last", String(Date.now()));
+        localStorage.setItem("rs3fb-day-" + dayKey, String(dayCount + 1));
+      } catch (e2) {
+      }
+      setStatus("sent");
+      setText("");
+      setRating(0);
+    };
+    const stars = FB_SHOW_RATING ? [1, 2, 3, 4, 5].map((n) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", {
+      type: "button",
+      className: "fb-star" + (rating >= n ? " on" : ""),
+      "aria-label": n + (n === 1 ? " star" : " stars"),
+      "aria-pressed": rating === n,
+      onClick: () => setRating(rating === n ? 0 : n),
+      children: "\u2605"
+    }, n)) : null;
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fb-box", id: "feedback", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "fb-title", children: "Something wrong or missing? Tell me" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("input", { className: "fb-hp", type: "text", tabIndex: -1, autoComplete: "off", "aria-hidden": "true", value: honey, onChange: (e2) => setHoney(e2.target.value) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("textarea", {
+        className: "fb-text",
+        dir: "auto",
+        rows: 2,
+        maxLength: 500,
+        value: text,
+        placeholder: "What is wrong, missing, or could be better?",
+        onChange: (e2) => {
+          setText(e2.target.value);
+          if (status !== "sending") {
+            setStatus("idle");
+            setErr("");
+          }
+        }
+      }),
+      FB_SHOW_RATING && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fb-starrow", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "fb-starlabel", children: "How useful was this?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "fb-stars", role: "group", "aria-label": "How useful out of five", children: stars })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "fb-row", children: status === "sent" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "fb-ok", role: "status", children: "Got it. Thank you." }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "fb-send", disabled: status === "sending" || text.trim().length < 3, onClick: send, children: status === "sending" ? "Sending..." : "Send" }) }),
+      err && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "fb-err", role: "status", children: err })
+    ] });
+  }
   function App() {
     const visits = useVisitCounts();
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(cu, { lang: "en", dir: "ltr", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "hub-wrap", children: [
@@ -18420,6 +18640,15 @@ var TOOLS = [
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "hub-btn", children: "\u25B6 Visit the channel" })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("a", { className: "fb-hint", href: "#feedback", onClick: (e2) => {
+        const el = document.getElementById("feedback");
+        if (el) {
+          e2.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          const t = el.querySelector(".fb-text");
+          if (t) setTimeout(() => t.focus({ preventScroll: true }), 350);
+        }
+      }, children: "Something broken? Tell me" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "hub-h2", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "Tools I made" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "hub-list", children: [
         TOOLS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "hub-card", href: toolHref(t.url), target: "_blank", rel: "noopener noreferrer", children: [
@@ -18436,6 +18665,7 @@ var TOOLS = [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(HelpingHand, { n: visits ? visits.counts.umi : void 0 })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LatestVideos, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(FeedbackBox, {}),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AboutMe, {}),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "hub-foot", children: "View only, no sign-in needed" })
     ] }) });
