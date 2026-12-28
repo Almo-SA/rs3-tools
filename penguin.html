@@ -5831,13 +5831,17 @@ body,
     if (typeof v === "string") v = parseInt(v, 10);
     return (typeof v === "number" && isFinite(v) && v >= 0) ? v : null;
   }
-  function getJSON(u) {
-    return race(fetch(u, { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; }));
+  function getOne2(url) {
+    return race(fetch(url, { cache: "no-store" }).then(function (r) {
+      if (r.status === 404) return -1;
+      return r.ok ? r.json() : null;
+    }).catch(function () { return null; })).then(function (j) {
+      if (j === -1) return -1;
+      return num(j);
+    });
   }
-  function getA(k) { return getJSON(A + "/get/" + NS + "/" + encodeURIComponent(k)).then(num); }
-  function getB(k) { return getJSON(B + "/get/" + encodeURIComponent(BP + k)).then(num); }
+  function getA(k) { return getOne2(A + "/get/" + NS + "/" + encodeURIComponent(k)); }
+  function getB(k) { return getOne2(B + "/get/" + encodeURIComponent(BP + k)); }
   function hitA(k) {
     return race(fetch(A + "/hit/" + NS + "/" + encodeURIComponent(k), { cache: "no-store" })
       .then(function (r) { return r.ok; }).catch(function () { return false; }));
@@ -5849,8 +5853,8 @@ body,
   function hit(k) { try { if (!/(^|\.)almo-sa\.github\.io$/i.test(window.location.hostname || "")) return Promise.resolve(false); } catch (e) { return Promise.resolve(false); } hitA(k); hitB(k); return Promise.resolve(true); }
   function best(a, b, k) {
       var live = null, s = readStore(), old = s[k];
-      if (typeof a === "number") live = a;
-      if (typeof b === "number" && (live === null || b > live)) live = b;
+      if (typeof a === "number" && a >= 0) live = a;
+      if (typeof b === "number" && b >= 0 && (live === null || b > live)) live = b;
       if (live !== null) {
         if (s[k] !== live) { s[k] = live; writeStore(s); }
         return live;
