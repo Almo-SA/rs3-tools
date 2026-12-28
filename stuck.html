@@ -18428,13 +18428,37 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     });
     return saved === "me" || saved === "test" ? saved : "";
   }
+  function stripOwnerParams() {
+    try {
+      const u = new URL(window.location.href);
+      let changed = false;
+      ["me", "owner"].forEach((k3) => {
+        if (u.searchParams.has(k3)) {
+          u.searchParams.delete(k3);
+          changed = true;
+        }
+      });
+      if (changed) window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e2) {
+    }
+  }
   function useVisitCount(pageKey) {
     const [count, setCount] = (0, import_react30.useState)(null);
     (0, import_react30.useEffect)(() => {
       let cancelled = false;
-      const first = !visitCounted;
-      visitCounted = true;
       const mode = visitMode();
+      stripOwnerParams();
+      let seenThisSession = false;
+      try {
+        seenThisSession = window.sessionStorage.getItem("rs3seen:" + pageKey) === "1";
+      } catch (e2) {
+      }
+      try {
+        window.sessionStorage.setItem("rs3seen:" + pageKey, "1");
+      } catch (e2) {
+      }
+      const first = !visitCounted && !seenThisSession;
+      visitCounted = true;
       const key = mode === "me" ? pageKey + "-me" : mode === "test" ? pageKey + "-test" : pageKey;
       const hostOk = /(^|\.)almo-sa\.github\.io$/i.test((window.location && window.location.hostname) || "");
       const url = VISIT_API + (first && hostOk ? "/hit/" : "/get/") + VISIT_NS + "/" + key;
