@@ -5515,7 +5515,7 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
 
   var A = "https://abacus.jasoncameron.dev", NS = "almo-s-rs3-tools";
   var B = "https://countapi.mileshilliard.com/api/v1", BP = "almo-rs3-tools-";
-  var OWNER = "rs3owner.v1", TIMEOUT = 3500;
+  var OWNER = "rs3owner.v1", TIMEOUT = 2000;
   function race(p) {
     return Promise.race([p, new Promise(function (res) { setTimeout(function () { res(null); }, TIMEOUT); })]);
   }
@@ -5569,8 +5569,10 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
   }
   function claim(k) {
     return Promise.all([getA(k), getB(k)]).then(function (r) {
-      return (typeof r[0] === "number" && r[0] > 0) || (typeof r[1] === "number" && r[1] > 0);
-    }).catch(function () { return false; });
+      if ((typeof r[0] === "number" && r[0] > 0) || (typeof r[1] === "number" && r[1] > 0)) return true;
+      if (typeof r[0] === "number" || typeof r[1] === "number") return false;
+      return null;
+    }).catch(function () { return null; });
   }
   function fp() {
     var s = "unknown";
@@ -5608,7 +5610,7 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
     if (m === "test") { hit(key + "-test"); return; }
     if (m === "owner") { setOwner(); hit("owner-" + fp()); return; }
     if (ownerMarked()) return;
-    claim("owner-" + fp()).then(function (c) { if (!c) hit(key); });
+    claim("owner-" + fp()).then(function (c) { if (c === false) hit(key); });
   }
   window.RS3C = { hit: hit, get: get, claim: claim, track: track, fp: fp, live: loadLive };
 })();
@@ -18283,7 +18285,7 @@ var TOOLS = [
     return ("0000000" + h2.toString(16)).slice(-8);
   }
   function hitKey(key) { return window.RS3C ? window.RS3C.hit(key) : Promise.resolve(false); }
-  function hasOwnerClaim(fp) { return window.RS3C ? window.RS3C.claim(fp) : Promise.resolve(false); }
+  function hasOwnerClaim(fp) { return window.RS3C ? window.RS3C.claim(fp) : Promise.resolve(null); }
   function stripOwnerParams() {
     try {
       const u = new URL(window.location.href);
@@ -18336,7 +18338,7 @@ var TOOLS = [
         return;
       }
       void hasOwnerClaim(fp).then((claimed) => {
-        if (claimed) {
+        if (claimed === true) {
           setOwnerMark(true);
           if (st3 && st3.ready) {
             try {
@@ -18344,7 +18346,7 @@ var TOOLS = [
             } catch (e2) {
             }
           }
-        } else {
+        } else if (claimed === false) {
           let seen = false;
           try {
             seen = window.sessionStorage.getItem("rs3seen:" + pageKey) === "1";

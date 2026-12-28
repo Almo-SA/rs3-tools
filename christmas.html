@@ -5514,7 +5514,7 @@ body {
 
   var A = "https://abacus.jasoncameron.dev", NS = "almo-s-rs3-tools";
   var B = "https://countapi.mileshilliard.com/api/v1", BP = "almo-rs3-tools-";
-  var STORE = "rs3counts.v1", OWNER = "rs3owner.v1", TIMEOUT = 3500;
+  var STORE = "rs3counts.v1", OWNER = "rs3owner.v1", TIMEOUT = 2000;
   function race(p) {
     return Promise.race([p, new Promise(function (res) { setTimeout(function () { res(null); }, TIMEOUT); })]);
   }
@@ -5559,8 +5559,10 @@ body {
   }
   function claim(k) {
     return Promise.all([getA(k), getB(k)]).then(function (r) {
-      return (typeof r[0] === "number" && r[0] > 0) || (typeof r[1] === "number" && r[1] > 0);
-    }).catch(function () { return false; });
+      if ((typeof r[0] === "number" && r[0] > 0) || (typeof r[1] === "number" && r[1] > 0)) return true;
+      if (typeof r[0] === "number" || typeof r[1] === "number") return false;
+      return null;
+    }).catch(function () { return null; });
   }
   function fp() {
     var s = "unknown";
@@ -5598,7 +5600,7 @@ body {
     if (m === "test") { hit(key + "-test"); return; }
     if (m === "owner") { setOwner(); hit("owner-" + fp()); return; }
     if (ownerMarked()) return;
-    claim("owner-" + fp()).then(function (c) { if (!c) hit(key); });
+    claim("owner-" + fp()).then(function (c) { if (c === false) hit(key); });
   }
   window.RS3C = { hit: hit, get: get, claim: claim, track: track, fp: fp };
 })();
@@ -18304,7 +18306,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     return ("0000000" + h2.toString(16)).slice(-8);
   }
-  function hasOwnerClaim(fp) { return window.RS3C ? window.RS3C.claim(fp) : Promise.resolve(false); }
+  function hasOwnerClaim(fp) { return window.RS3C ? window.RS3C.claim(fp) : Promise.resolve(null); }
   function hitKey(key) { return window.RS3C ? window.RS3C.hit(key) : Promise.resolve(false); }
   function stripOwnerParams() {
     try {
@@ -18348,7 +18350,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       if (ownerFlagSet()) return;
       hasOwnerClaim(fp).then((claimed) => {
-        if (claimed) { setOwnerFlag(); return; }
+        if (claimed === true) { setOwnerFlag(); return; }
+        if (claimed !== false) return;
         let seen = false;
         try {
           seen = window.sessionStorage.getItem("rs3seen:" + pageKey) === "1";
