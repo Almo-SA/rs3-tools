@@ -18483,7 +18483,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     useVisitCount(pageKey);
     return null;
   }
-  var SUBMIT_HOSTS = ["https://ntfy.mzte.de", "https://ntfy.adminforge.de", "https://ntfy.envs.net"];
+  var SUBMIT_HOSTS = ["https://ntfy.mzte.de"];
   var SUBMIT_TOPIC = "/rs3hub-fb-0c965ec4a0935b6b0a59";
   function postSubmit(body) {
     let i = 0;
@@ -18510,7 +18510,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (body.length < 3 || busy.current || !ENGLISH_ONLY.test(body)) return;
       busy.current = true;
       setStatus("sending");
-      const viaNtfy = postSubmit("[stuck problem]\n" + body.slice(0, 500));
+      const viaNtfy = postSubmit(body.slice(0, 500));
       const viaOwner = isOwnerUser ? Promise.resolve(wake.wakeAgent({ content: { type: "stuck_problem_submission", untrusted_text: body.slice(0, 500) } })).then(() => void 0) : Promise.reject(new Error("n/a"));
       Promise.allSettled([viaNtfy, viaOwner]).then((res) => {
         if (res.some((x2) => x2.status === "fulfilled")) {
