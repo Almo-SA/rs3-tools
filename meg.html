@@ -5325,7 +5325,7 @@ body {
   function claim(k) {
     return Promise.all([getA(k), getB(k)]).then(function (r) {
       if ((typeof r[0] === "number" && r[0] > 0) || (typeof r[1] === "number" && r[1] > 0)) return true;
-      if (typeof r[0] === "number" || typeof r[1] === "number") return false;
+      if (typeof r[0] === "number") return false;
       return null;
     }).catch(function () { return null; });
   }
