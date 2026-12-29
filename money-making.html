@@ -178,6 +178,38 @@ body { background: #12151a; }
   .hub-hh-title { font-size: 30px; }
   .mm-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
 }
+
+.mm-ends { margin: 4px 0 0; }
+.mm-ends-lead {
+  margin: 6px 0 14px; font-size: 14px; line-height: 1.55; color: #b9ad92; text-align: center;
+}
+.mm-ends-cols { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 820px) { .mm-ends-cols { grid-template-columns: 1fr 1fr; gap: 20px; } }
+.mm-ends-col {
+  background: #0f1114; border: 1px solid #5a4a28; border-top: 4px solid #c9a24a;
+  border-radius: 6px; padding: 12px 14px 10px;
+}
+.mm-ends-col.is-down { border-top-color: #b4553f; }
+.mm-ends-h {
+  margin: 0 0 10px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+  color: #d9b45b; font-weight: 700;
+}
+.mm-ends-col.is-down .mm-ends-h { color: #e0876f; }
+.mm-ends-list { list-style: none; margin: 0; padding: 0; }
+.mm-ends-list li {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 6px 0; border-bottom: 1px solid #211b12; font-size: 14px; line-height: 1.35;
+}
+.mm-ends-list li:last-child { border-bottom: 0; }
+.mm-ends-r { flex: 0 0 18px; color: #7d6f52; font-size: 12px; font-variant-numeric: tabular-nums; }
+.mm-ends-n { flex: 1 1 auto; min-width: 0; color: #ece3cd; }
+.mm-ends-v {
+  flex: 0 0 auto; font-variant-numeric: tabular-nums; font-weight: 700; color: #f5d37a;
+}
+.mm-ends-col.is-down .mm-ends-v { color: #e0876f; }
+.mm-ends-foot {
+  margin: 14px 0 0; font-size: 13px; line-height: 1.6; color: #8a8068; text-align: center;
+}
 </style>
 </head>
 <body>
@@ -205,7 +237,66 @@ body { background: #12151a; }
     <p class="mm-blurb">The best member method and the best free-to-play method the wiki publishes a figure for. Both are first in their lists below.</p>
   </div>
 
-  <h2 class="hub-h2">Members: top 20</h2>
+  <!--MM-ENDS-->
+<section class="mm-ends">
+  <h2 class="hub-h2">Money making, both ends</h2>
+  <p class="mm-ends-lead">The twenty member methods the wiki publishes the highest hourly profit for, next to the twenty it publishes the lowest, losses included. Both columns are the wiki's own published figures, the same numbers as the cards further down this page.</p>
+  <div class="mm-ends-cols">
+    <div class="mm-ends-col">
+      <h3 class="mm-ends-h">Top 20: most profit an hour</h3>
+      <ol class="mm-ends-list">
+      <li><span class="mm-ends-r">1</span><span class="mm-ends-n">Duo Amascut (2000 Enrage Base Tank Drop Rate)</span><span class="mm-ends-v">298.44M</span></li>
+      <li><span class="mm-ends-r">2</span><span class="mm-ends-n">Duo Amascut (1000 Enrage Base Tank Drop Rate)</span><span class="mm-ends-v">240.53M</span></li>
+      <li><span class="mm-ends-r">3</span><span class="mm-ends-n">Duo Amascut (2000 Enrage Dps Drop Rate)</span><span class="mm-ends-v">199.37M</span></li>
+      <li><span class="mm-ends-r">4</span><span class="mm-ends-n">Killing Amascut, the Devourer (2000 Enrage)</span><span class="mm-ends-v">188.51M</span></li>
+      <li><span class="mm-ends-r">5</span><span class="mm-ends-n">Duo Amascut (500 Enrage Base Tank Drop Rate)</span><span class="mm-ends-v">165.92M</span></li>
+      <li><span class="mm-ends-r">6</span><span class="mm-ends-n">Duo Amascut (1000 Enrage DPS Drop Rate)</span><span class="mm-ends-v">159.74M</span></li>
+      <li><span class="mm-ends-r">7</span><span class="mm-ends-n">Killing Telos, the Warden (200 Killstreak)</span><span class="mm-ends-v">150.68M</span></li>
+      <li><span class="mm-ends-r">8</span><span class="mm-ends-n">Duo Amascut (100 Enrage Base Tank Drop Rate)</span><span class="mm-ends-v">143.60M</span></li>
+      <li><span class="mm-ends-r">9</span><span class="mm-ends-n">Killing Zemouregal &amp; Vorkath (Hard Mode w/ Flight Skip)</span><span class="mm-ends-v">136.39M</span></li>
+      <li><span class="mm-ends-r">10</span><span class="mm-ends-n">Killing Amascut, the Devourer (1000 Enrage)</span><span class="mm-ends-v">132.58M</span></li>
+      <li><span class="mm-ends-r">11</span><span class="mm-ends-n">Killing Zamorak, Lord of Chaos (2000 enrage)</span><span class="mm-ends-v">123.62M</span></li>
+      <li><span class="mm-ends-r">12</span><span class="mm-ends-n">Duo Amascut (500 Enrage DPS Drop Rate)</span><span class="mm-ends-v">109.88M</span></li>
+      <li><span class="mm-ends-r">13</span><span class="mm-ends-n">Killing Zamorak, Lord of Chaos (1000 enrage)</span><span class="mm-ends-v">104.51M</span></li>
+      <li><span class="mm-ends-r">14</span><span class="mm-ends-n">Killing Nex, Angel of Death (Duo)</span><span class="mm-ends-v">102.49M</span></li>
+      <li><span class="mm-ends-r">15</span><span class="mm-ends-n">Killing TzKal-Zuk (Hard mode)</span><span class="mm-ends-v">101.14M</span></li>
+      <li><span class="mm-ends-r">16</span><span class="mm-ends-n">Killing the Arch-Glacor (Hard Mode 200 killstreak)</span><span class="mm-ends-v">95.51M</span></li>
+      <li><span class="mm-ends-r">17</span><span class="mm-ends-n">Duo Amascut (100 Enrage DPS Drop Rate)</span><span class="mm-ends-v">95.23M</span></li>
+      <li><span class="mm-ends-r">18</span><span class="mm-ends-n">Killing Amascut, the Devourer (750 Enrage)</span><span class="mm-ends-v">89.97M</span></li>
+      <li><span class="mm-ends-r">19</span><span class="mm-ends-n">Killing Nex, Angel of Death (Solo)</span><span class="mm-ends-v">88.99M</span></li>
+      <li><span class="mm-ends-r">20</span><span class="mm-ends-n">Killing Telos, the Warden (2449 Enrage Claims)</span><span class="mm-ends-v">82.29M</span></li>
+      </ol>
+    </div>
+    <div class="mm-ends-col is-down">
+      <h3 class="mm-ends-h">Bottom 20: worst an hour</h3>
+      <ol class="mm-ends-list">
+      <li><span class="mm-ends-r">1</span><span class="mm-ends-n">Farming ranarr (without Plant Power T4)</span><span class="mm-ends-v">75K</span></li>
+      <li><span class="mm-ends-r">2</span><span class="mm-ends-n">Farming irit (without Plant Power T4)</span><span class="mm-ends-v">75K</span></li>
+      <li><span class="mm-ends-r">3</span><span class="mm-ends-n">Farming snapdragon (Without Plant Power T4)</span><span class="mm-ends-v">67K</span></li>
+      <li><span class="mm-ends-r">4</span><span class="mm-ends-n">Crafting death runes with Tirannwn quiver 3</span><span class="mm-ends-v">28K</span></li>
+      <li><span class="mm-ends-r">5</span><span class="mm-ends-n">Farming bloodweed</span><span class="mm-ends-v">25K</span></li>
+      <li><span class="mm-ends-r">6</span><span class="mm-ends-n">Farming wergali (without Plant Power T4)</span><span class="mm-ends-v">22K</span></li>
+      <li><span class="mm-ends-r">7</span><span class="mm-ends-n">Farming avantoe (without Plant Power T4)</span><span class="mm-ends-v">22K</span></li>
+      <li><span class="mm-ends-r">8</span><span class="mm-ends-n">Casting siphon self</span><span class="mm-ends-v">4K</span></li>
+      <li><span class="mm-ends-r">9</span><span class="mm-ends-n">Farming cadantine (without Plant Power T4)</span><span class="mm-ends-v">-14K</span></li>
+      <li><span class="mm-ends-r">10</span><span class="mm-ends-n">Catching whirligigs (Hasty)</span><span class="mm-ends-v">-122K</span></li>
+      <li><span class="mm-ends-r">11</span><span class="mm-ends-n">Making planks in Fort Forinthry (Maple)</span><span class="mm-ends-v">-168K</span></li>
+      <li><span class="mm-ends-r">12</span><span class="mm-ends-n">Crafting royal dragonhide bodies</span><span class="mm-ends-v">-210K</span></li>
+      <li><span class="mm-ends-r">13</span><span class="mm-ends-n">Making planks in Fort Forinthry (Teak)</span><span class="mm-ends-v">-258K</span></li>
+      <li><span class="mm-ends-r">14</span><span class="mm-ends-n">Making planks in Fort Forinthry (Elder)</span><span class="mm-ends-v">-630K</span></li>
+      <li><span class="mm-ends-r">15</span><span class="mm-ends-n">Making Saradomin brews</span><span class="mm-ends-v">-831K</span></li>
+      <li><span class="mm-ends-r">16</span><span class="mm-ends-n">Making planks in Fort Forinthry (Oak)</span><span class="mm-ends-v">-895K</span></li>
+      <li><span class="mm-ends-r">17</span><span class="mm-ends-n">Charging dinarrows (Wen)</span><span class="mm-ends-v">-1.50M</span></li>
+      <li><span class="mm-ends-r">18</span><span class="mm-ends-n">Making planks in Fort Forinthry (Normal)</span><span class="mm-ends-v">-1.67M</span></li>
+      <li><span class="mm-ends-r">19</span><span class="mm-ends-n">Creating divine charges (Brilliant energy)</span><span class="mm-ends-v">-3.49M</span></li>
+      <li><span class="mm-ends-r">20</span><span class="mm-ends-n">Charging dinarrows (Bik)</span><span class="mm-ends-v">-6.31M</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="mm-ends-foot">A negative figure means the method costs more than it earns at the wiki's prices. Each card below opens into the full guide: the levels, the gear and quests it needs, and what can go wrong.</p>
+</section>
+<!--/MM-ENDS-->
+<h2 class="hub-h2">Members: top 20</h2>
 <p class="mm-blurb">The wiki's own published hourly profit, highest first. Every figure is the wiki's number, not a recalculation, and each card links to the guide it came from.</p>
 <div class="mm-list">
 <details class="mm-card">
