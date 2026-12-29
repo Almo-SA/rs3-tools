@@ -18181,22 +18181,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var CHECKED = "29 Dec 2026";
   var money_default = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACl0lEQVR4nO3cIZJUMRDG8UCh0EgwCIriCgiugcBgOQE1YgViihNgMQiugdgrbFEIzK5cjQX1qGw2yesknU7P1P8nYWdep3vnZfNN1QsBAAAAAAAAAAAAAHCuHqwuQOrP7y9/W1/z+PkH9+tzWWBPs6W8DcVNMTObXuJhGMsLkDa+p1kz31vLsgvXmjOzIauuW2J+wVID0sV/fPtU/Zb0+fvNnWtIa5nJdAC5BX86HC1LyLo4Hu79m9UQzAaQNt9D41PpICyGMPUC220kXZik+e/fvVGv5+u3H7s/E9ca15nevrRMedPS/fviePi/KEmDn716rVbT9dXl7s9sA4rrTGkPQvXNahtnreGajW5VG0ztE6M1CLUB5Jo/2nTJb63U6PVyw9AYgsoA0ua3NF6zyb1aakoHMTqE4QHEzZc23kPTS6R1xoMYGcLD3hf28tz8EOzrMx/Ayg1Xwro+9oBwRntA6tz/CtqMDGHqAGLndg6IjQzgUe8Lc16+eBJCCOHnr9t7/5cuJh5IqQmrTsI1tTX2mLIHaBS5KgsqKa1p+R6wyd2KtqJD0PuNsbRXv5uT8Ka2H8SL2XgaSmt97rKgmGRjzi04NmM4Gtc82TS01V6zemgO1d0nYC8NHdkAV9mr380e0HsS9vS1ZPxN2MmehDXT0BmfmNZv4SzSUNWDmIQ0XphxDpC4vro0PZmThiZIQxcgDS0gDRUgDXW0CZOGtiMNFSINXYA01BBpaII0tANpaDvS0ArSUEOkoQnS0ElIQ+8iDU2Qhi5AGlpAGipAGupoEyYNbUcaKkQaugBpqCHS0ARpqIKRdNRbGnpSz4rImfH8n9lmNT229JFlnoZi0eyc5c+MK7F4YhYAAAAAAAAAAAAAADP9Axr/JuwxwgebAAAAAElFTkSuQmCC";
 // ---- the event slot -------------------------------------------------------
-  // The christmas card below is the page's "current event" slot. It always shows
-  // the event that is running now, in the same place on the page. When one event
-  // ends, add the next one to this list (name, desc, url, start, end) and it takes
-  // that same slot - never a second card beside it. The url is the event's own page.
+  // The christmas card is the page's event slot and it always stays in the same
+  // place. It shows the event that is running now; with nothing running it shows
+  // the empty state ("no event running right now"). When an event ends, add the
+  // next one to this list (name, desc, start, end) and it takes the same slot -
+  // never a second card beside it. The link never changes: it is the event page.
   var EVENTS = [
-    { name: "Christmas Village 2026", desc: "The week we are in, the Advent Calendar day by day, and your White Santa Hat progress. Checked against the wiki", url: "christmas.html", start: "2026-12-01", end: "2027-01-03" }
+    { name: "Christmas Village 2026", desc: "The week we are in, the Advent Calendar day by day, and your White Santa Hat progress. Checked against the wiki", start: "2026-12-01", end: "2027-01-03" }
   ];
   var EVENT_SLOT = (function () {
     var today = new Date(); today.setHours(0, 0, 0, 0);
     function d(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
     var live = EVENTS.filter(function (e) { return d(e.start) <= today && today <= d(e.end); });
-    if (live.length) { return { name: live[0].name, desc: live[0].desc, url: live[0].url, ended: false }; }
-    var past = EVENTS.filter(function (e) { return d(e.end) < today; }).sort(function (a, b) { return d(b.end) - d(a.end); });
-    if (past.length) { return { name: past[0].name, desc: past[0].desc, url: past[0].url, ended: true }; }
-    var next = EVENTS.slice().sort(function (a, b) { return d(a.start) - d(b.start); })[0];
-    return { name: next.name, desc: next.desc, url: next.url, ended: false };
+    if (live.length) { return { live: true, name: live[0].name, desc: live[0].desc }; }
+    return { live: false, name: "No event running right now",
+             desc: "This card is the event slot: it holds whatever event is running in RuneScape. Nothing is running at the moment, so check back when the next one starts." };
   })();
 
   var TOOLS = [
@@ -18207,7 +18206,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { key: "herby-public", icon: herby_default, name: "Herby Werby guide", desc: "Weekly Herblore XP: reset countdown, XP calculator from your level, the strategy and the reward shop. Checked against the wiki", url: "herby.html", cta: "Open tool" },
     { key: "clue", icon: clue_default, name: "Clue scrolls: easy to master", desc: "What to do first, then next, at every clue level from easy to master. Checked against the wiki", url: "clue.html", cta: "Open tool" },
     { key: "resets", icon: resets_default, name: "RS3 resets: daily, weekly, monthly", desc: "Every reset with a live countdown, the full list of what comes back, and boxes to tick off. Checked against the wiki", url: "resets.html", cta: "Open tool" },
-    { key: "christmas", icon: christmas_default, name: EVENT_SLOT.name + (EVENT_SLOT.ended ? " (ended)" : ""), desc: EVENT_SLOT.desc, url: EVENT_SLOT.url, cta: "Open tool" },
+    { key: "christmas", icon: christmas_default, name: EVENT_SLOT.name, desc: EVENT_SLOT.desc, url: "christmas.html", cta: "Open tool" },
     { key: "banana", icon: banana_default, name: "Ifaba and the banana of knowledge", desc: "The medium farm request that drops the left or right banana: where Ifaba stands, what he asks for, and the 1 in 100 drop, left or right. Checked against the wiki", url: "ifaba.html", cta: "Open tool" },
     { key: "money", icon: money_default, name: "Money making: top and bottom 20", desc: "Money-making methods ranked by profit per hour at a dated price snapshot: the 20 best and the 20 worst, members and free-to-play, with the machine jobs on a separate block showing profit per batch", url: "money-making.html", cta: "Open tool" }
   ];
