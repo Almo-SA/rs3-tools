@@ -5440,6 +5440,29 @@ body {
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 
+
+/* 29 Dec: the three resets as big blocks (Modasser picked this look) */
+.hub-hh-title{font-size:clamp(34px,7vw,62px)!important;line-height:1.02;margin:14px 0 8px}
+.hub-hh-lead{max-width:64ch}
+.rst-big{background:none;border:0;box-shadow:none;padding:0;display:block}
+.rst-big > h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#b99a55;margin:30px 0 14px}
+.rst-big .rst-row{background:linear-gradient(180deg,#171a1f 0%,#101317 100%);border:1px solid rgba(214,180,102,.45);
+ border-left:1px solid rgba(214,180,102,.45);border-radius:18px;padding:26px 26px 20px;margin:0 0 14px;gap:10px;
+ box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.rst-big .rst-rowhead{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.rst-big .rst-name{font-size:clamp(24px,3.6vw,30px);color:#f4efe2;letter-spacing:.01em;font-weight:400}
+.rst-big .rst-left{font-size:clamp(34px,4.6vw,44px);line-height:1;color:#f5d37a;font-weight:700;white-space:nowrap}
+@media (max-width:819px){
+  .rst-big .rst-left{font-size:clamp(38px,10vw,54px)}
+}
+.rst-big .rst-game{font-size:15px;color:#cfc9bd}
+.rst-big .rst-local{font-size:13px;color:#8d8676}
+.rst-big .rst-rule{font-size:13px;color:#7d776c;margin-top:2px}
+@media (min-width:820px){
+  .rst-big{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .rst-big > h2{grid-column:1 / -1}
+  .rst-big .rst-row{margin:0;height:100%}
+}
 </style>
 </head>
 <body>
@@ -18454,7 +18477,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("a", { className: "hub-chan hub-back", href: HUB, target: "_top", rel: "noopener noreferrer", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "hub-go", children: "\u2190 Back to my RS3 tools" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { className: "hub-hh-title", children: "What resets in RS3" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "hub-hh-lead", children: "Three countdowns, then the list: what comes back at midnight game time, what waits for Wednesday, and what only returns once a month. Tick things off as you do them." }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "rst-panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "rst-panel rst-big", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { children: "The three resets" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ResetRow, { title: "Daily", target: nextDaily(now), rule: "Every day at 00:00 UTC.", now }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ResetRow, { title: "Weekly", target: nextWeekly(now), rule: "Every Wednesday at 00:00 UTC, which is also that day\u2019s daily reset.", now }),
