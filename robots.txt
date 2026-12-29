@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://almo-sa.github.io/rs3-tools/sitemap.xml
