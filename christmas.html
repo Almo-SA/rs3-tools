@@ -5504,6 +5504,19 @@ body {
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 
+
+/* 29 Dec: event hero, the look Modasser picked (badge, big title, Advent grid) */
+.hub-hh-title{font-size:clamp(34px,7vw,62px)!important;line-height:1.02;margin:14px 0 8px}
+.hub-hh-lead{max-width:62ch}
+.evx-badge{display:block;width:max-content;margin:20px auto 4px;padding:10px 22px;border-radius:999px;
+ border:1px solid rgba(214,180,102,.6);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#f5d37a}
+.evx-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:24px auto 10px;width:min(560px,100%)}
+.evx-day{aspect-ratio:1/1;border-radius:12px;border:1px solid rgba(214,180,102,.3);background:#121216;
+ display:flex;align-items:center;justify-content:center;font-size:17px;color:#8d8676;font-variant-numeric:tabular-nums}
+.evx-day.past{background:rgba(214,180,102,.20);border-color:rgba(214,180,102,.8);color:#f5d37a}
+.evx-day.today{background:#f5d37a;border-color:#f5d37a;color:#14120c;font-weight:700}
+.evx-legend{font-size:13px;color:#8d8676;margin:0 auto 10px;text-align:center;width:min(560px,100%)}
+@media (max-width:420px){.evx-grid{gap:8px}.evx-day{font-size:15px}}
 </style>
 </head>
 <body>
@@ -18230,6 +18243,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { label: "Jagex: The Week Ahead, Christmas Village is Back!", url: "https://rs.runescape.com/news/19758-the-week-ahead-christmas-village-is-back" }
     ]
   };
+  window.__XMAS_DATA = FALLBACK;
   var VISIT_API = "https://abacus.jasoncameron.dev";
   var VISIT_NS = "almo-s-rs3-tools";
   var visitCounted = false;
@@ -18759,6 +18773,42 @@ react-router/dist/development/index.mjs:
    *)
 */
 
+</script>
+<script>
+(function () {
+  function build() {
+    var d = window.__XMAS_DATA; if (!d) return false;
+    var wrap = document.querySelector('#root .hub-wrap'); if (!wrap) return false;
+    var h1 = wrap.querySelector('h1.hub-hh-title'); if (!h1) return false;
+    if (h1.dataset.hero) return true;
+    var lead = wrap.querySelector('.hub-hh-lead');
+    h1.dataset.hero = '1';
+    h1.textContent = d.name + ' ' + d.year;
+    var badge = document.createElement('div');
+    badge.className = 'evx-badge';
+    badge.textContent = 'Event \u00b7 ends ' + d.endLabel.replace(/ at .*/, '');
+    h1.parentNode.insertBefore(badge, h1);
+    if (!lead || !d.advent || !d.advent.days) return true;
+    var now = new Date();
+    var sameMonth = now.getUTCFullYear() === d.advent.year && (now.getUTCMonth() + 1) === d.advent.month;
+    var t = sameMonth ? now.getUTCDate() : 99;
+    var grid = document.createElement('div'); grid.className = 'evx-grid';
+    d.advent.days.forEach(function (x) {
+      var el = document.createElement('div');
+      el.className = 'evx-day' + (x.d < t ? ' past' : '') + (x.d === t ? ' today' : '');
+      el.textContent = x.d;
+      el.title = x.d + ' December: ' + x.reward;
+      grid.appendChild(el);
+    });
+    var legend = document.createElement('p'); legend.className = 'evx-legend';
+    legend.textContent = d.advent.days.length + ' days, 1 to 24 December. A day you missed can still be opened.';
+    lead.parentNode.insertBefore(grid, lead.nextSibling);
+    lead.parentNode.insertBefore(legend, grid.nextSibling);
+    return true;
+  }
+  var tries = 0;
+  var iv = setInterval(function () { tries++; if (build() || tries > 60) clearInterval(iv); }, 100);
+})();
 </script>
 </body>
 </html>
