@@ -18568,6 +18568,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] })
     ] });
   }
+  var FB_PUB = {"kty": "RSA", "n": "ySwWL1krCHjtlg0lQ2xDLBO6lwjQbgEIWbRxN6jttxIErivrIMSTNBqKULDKHkoj0yOB_e__HOL359wXL5R4QWFthLBiKsbrL7dQIuDkDQGDWlN9di6CsfvEcmvA84X_UAivUHjVnygW6XeUk-Gq3XO7sT0SApW_uD16RiDbrETztz5ievG1k3FltYZBxrLMmsTr_hmjpnbqY4bjuwR7IkEPtwSSO44c_7-tyeopvuagYD3RjDmWTwsX6SD2D5TbL_VnVmAfVA0lt2Q5ZRz2aAxd9_bppckh3hP0R50sotgEaCLqSppXkHdsbMeQcWZsCeu4v6s03Sxf-gZUvgtqew", "e": "AQAB", "alg": "RSA-OAEP-256", "ext": true};
+  function fbB64(buf) {
+    const b = new Uint8Array(buf);
+    let s = "";
+    for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  async function sealText(plain) {
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(plain));
+    const raw = await crypto.subtle.exportKey("raw", key);
+    const rsa = await crypto.subtle.importKey("jwk", FB_PUB, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+    const k = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, rsa, raw);
+    return JSON.stringify({ v: 1, k: fbB64(k), iv: fbB64(iv), ct: fbB64(ct) });
+  }
   var FB_HOSTS = ["https://ntfy.hostux.net", "https://ntfy.mzte.de"];
   var FB_TOPIC = "/rs3hub-fb-0c965ec4a0935b6b0a59";
   var FB_SHOW_RATING = true;
@@ -18607,7 +18624,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       setErr("");
       setStatus("sending");
-      const payload = "[hub feedback] useful=" + (rating ? rating + "/5" : "none") + " page=hub\n" + body.slice(0, 500);
+      let payload = "";
+      try {
+        payload = await sealText("[hub feedback] useful=" + (rating ? rating + "/5" : "none") + " page=hub\n" + body.slice(0, 500));
+      } catch (e2) {
+        setStatus("idle");
+        setErr("Could not send. Your browser blocked the encryption step.");
+        return;
+      }
       let sent = false;
       for (const host of FB_HOSTS) {
         try {
