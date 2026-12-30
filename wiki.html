@@ -233,6 +233,7 @@ body { background: #12151a; }
 .wk-html .table-na { color: #8a8068; }
 .wk-html hr { border: 0; border-top: 1px solid #5a4a28; margin: 14px 0; }
 .wk-html .mw-file-element { background: transparent; }
+.wk-html .musicplayer, .wk-html .infobox-bottom-links { display: none !important; }
 .wk-html .mw-selflink { color: #f2e6c9; font-weight: 700; border: 0; }
 .wk-html dl { margin: 0 0 10px; }
 .wk-html dd { margin-inline-start: 20px; }
@@ -803,7 +804,7 @@ body { background: #12151a; }
   }
 
   function clean(root) {
-    var kill = 'script,style,link,meta,iframe,object,embed,form,input,button,textarea,select,noscript,.mw-editsection,.navbox,.navbox-styles,.catlinks,.printfooter,.mw-jump-link,.rs-external-header-links,.mw-cite-backlink,.noprint';
+    var kill = 'script,style,link,meta,iframe,object,embed,form,input,button,textarea,select,noscript,.mw-editsection,.navbox,.navbox-styles,.catlinks,.printfooter,.mw-jump-link,.rs-external-header-links,.mw-cite-backlink,.musicplayer,.infobox-bottom-links,.mw-collapsible-toggle,.noprint';
     Array.prototype.forEach.call(root.querySelectorAll(kill), function (n) {
       if (n.parentNode) { n.parentNode.removeChild(n); }
     });
