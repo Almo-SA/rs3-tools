@@ -36,6 +36,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -427,6 +431,19 @@ body {
 })();
 </script>
 <script>
+(function () {
+  'use strict';
+  // Test switch: ?blockwiki=1 makes every request to the wiki fail, the way a
+  // blocked or unreachable wiki does, so the saved copy can be exercised.
+  if (!/[?&]blockwiki=1/.test(location.search)) return;
+  var real = window.fetch;
+  window.fetch = function (u) {
+    var url = typeof u === 'string' ? u : (u && u.url) || '';
+    if (url.indexOf('runescape.wiki') !== -1) return Promise.reject(new TypeError('Failed to fetch'));
+    return real.apply(window, arguments);
+  };
+})();
+
 (function () {
   'use strict';
 
