@@ -32,6 +32,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -143,6 +147,66 @@ body {
   font-size: 14px; font-weight: 700;
 }
 
+/* ---- search page controls, the wiki's own shapes ---- */
+#searchform .cdx-search-input__end-button {
+  background-color: #36c; border-color: #36c; color: #fff; font-weight: 700;
+}
+#searchform .cdx-search-input__end-button:hover,
+#searchform .cdx-search-input__end-button:focus {
+  background-color: #2a4b8d; border-color: #2a4b8d; color: #fff;
+}
+.mw-search-advanced {
+  border: 1px solid var(--body-border, #c8ccd1); border-radius: 2px;
+  margin: 8px 0 0; background: var(--body-mid, #f8f9fa); max-width: 720px;
+}
+.adv-head {
+  display: block; width: 100%; text-align: left; padding: 9px 12px;
+  background: none; border: 0; font: inherit; font-weight: 700; cursor: pointer;
+  color: var(--base-text-color, #36414f);
+}
+.adv-body { padding: 0 12px 12px; display: grid; gap: 8px; }
+.adv-body[hidden] { display: none; }
+.adv-body label { display: block; font-size: 13px; color: var(--base-text-color, #36414f); }
+.adv-body input {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 3px;
+  padding: 6px 8px; font: inherit; border: 1px solid #c8ccd1; border-radius: 2px; background: #fff;
+}
+.mw-search-ns {
+  display: flex; align-items: center; gap: 8px; max-width: 720px;
+  border: 1px solid var(--body-border, #c8ccd1); border-radius: 2px;
+  margin: 8px 0 0; padding: 8px 12px; background: var(--body-mid, #f8f9fa);
+  font-weight: 700; color: var(--base-text-color, #36414f);
+}
+.mw-search-ns select {
+  font: inherit; padding: 5px 8px; border: 1px solid #c8ccd1; border-radius: 2px; background: #fff;
+}
+.mw-search-note { margin: 16px 0 0; font-size: 14px; color: var(--base-text-color, #36414f); }
+.mw-search-note[hidden] { display: none !important; }
+.cdx-table-pager {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 14px 0 2px; gap: 10px;
+}
+.cdx-table-pager[hidden] { display: none !important; }
+.cdx-table-pager__end { display: flex; gap: 6px; }
+#limit { font: inherit; padding: 5px 8px; border: 1px solid #c8ccd1; border-radius: 2px; background: #fff; }
+.searchresults { display: block !important; }
+#morewrap { clear: both; margin: 18px 0 6px; }
+#morewrap .cdx-button { min-height: 36px; padding: 0 16px; }
+
+/* ---- saved-copy bar ---- */
+.savedbar {
+  max-width: 1010px; margin: 0 auto 10px; padding: 10px 14px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border: 2px solid #c9a24a; border-radius: 6px;
+  background: linear-gradient(180deg, #2b3036 0%, #1e2227 100%);
+  color: #f5d37a; font-size: 14px; font-weight: 700; line-height: 1.4;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+}
+.savedbar[hidden] { display: none !important; }
+.savedbar #savedwhy { color: #cfc3a6; flex: 1 1 260px; }
+.savedbar .hubbtn { min-height: 34px; padding: 0 12px; font-size: 13px; }
+@media (max-width: 1040px) { .savedbar { margin-left: 8px; margin-right: 8px; } }
+
 </style>
 </head>
 <body class="skin-vector-legacy mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector action-view wgl-lightmode wgl-theme-light">
@@ -150,6 +214,12 @@ body {
   <a class="hubbtn" id="backlink" href="index.html">&#8592; Back to my RS3 tools</a>
   <a class="hubbtn" id="resultlink" href="#" hidden>&#8592; Back to results</a>
   <span class="hubtag">RS3 wiki search</span>
+</div>
+
+<div class="savedbar" id="savedbar" hidden>
+  <span id="saveddate">Saved copy</span>
+  <span id="savedwhy" style="font-weight:400"></span>
+  <a class="hubbtn" id="trywiki" href="#">Try the wiki</a>
 </div>
 
 <div id="content" class="mw-body" role="main">
@@ -162,7 +232,7 @@ body {
 
       <div id="searchview">
         <div class="mw-specialpage-summary">
-          <p><span style="font-size:smaller"><a href="https://runescape.wiki/w/RuneScape:Search_cheatsheet" target="_blank" rel="noopener noreferrer">Search syntax cheatsheet</a></span></p>
+          <p><span style="font-size:smaller"><a href="https://runescape.wiki/w/RuneScape:Search_cheatsheet" target="_blank" rel="noopener noreferrer">Search syntax cheatsheet</a></span> <span id="savedwhen" style="font-size:smaller;color:#72777d"></span></p>
         </div>
 
         <div class="mw-search-form-wrapper">
@@ -175,6 +245,25 @@ body {
             </div>
             <button class="cdx-button cdx-search-input__end-button" type="submit">Search</button>
           </form>
+
+          <div class="mw-search-advanced">
+            <button class="adv-head" id="advtoggle" type="button" aria-expanded="false">Advanced search:</button>
+            <div class="adv-body" id="advbody" hidden>
+              <label>All of these words <input id="adv-all" type="search" autocomplete="off"></label>
+              <label>One of these words <input id="adv-one" type="search" autocomplete="off"></label>
+              <label>None of these words <input id="adv-none" type="search" autocomplete="off"></label>
+            </div>
+          </div>
+          <div class="mw-search-ns">
+            <label for="nsselect">Search in:</label>
+            <select id="nsselect">
+              <option value="0" selected>(Main)</option>
+              <option value="6">File</option>
+              <option value="10">Template</option>
+              <option value="14">Category</option>
+              <option value="828">Module</option>
+            </select>
+          </div>
 
           <div class="results-info" id="results-info" hidden></div>
 
@@ -191,9 +280,25 @@ body {
           </div>
         </div>
 
+        <div class="mw-search-note" id="namednote" hidden></div>
+
+        <div class="cdx-table-pager" id="pager" hidden>
+          <div class="cdx-table-pager__start">
+            <select id="limit" class="cdx-select">
+              <option value="20" selected>20 items</option>
+              <option value="50">50 items</option>
+              <option value="100">100 items</option>
+            </select>
+          </div>
+          <div class="cdx-table-pager__end">
+            <button class="cdx-button cdx-button--weight-quiet cdx-button--icon-only" id="first" type="button" aria-label="First page" title="First page"><span class="cdx-button__icon cdx-table-pager__icon--first"></span></button>
+            <button class="cdx-button cdx-button--weight-quiet cdx-button--icon-only" id="next" type="button" aria-label="Next page" title="Next page"><span class="cdx-button__icon cdx-table-pager__icon--next"></span></button>
+          </div>
+        </div>
+
         <div class="searchresults" id="searchresults">
           <div class="mw-search-results-container"><ul class="mw-search-results" id="results"></ul></div>
-          <div id="morewrap" hidden><button class="cdx-button" id="more" type="button">Show more results</button></div>
+          <div id="morewrap" hidden><button class="cdx-button" id="more" type="button">Show more pages</button></div>
         </div>
 
         <p class="wk-status" id="status" role="status" aria-live="polite" hidden></p>
@@ -327,6 +432,7 @@ body {
 
   var API = 'https://runescape.wiki/api.php';
   var ORIGIN = 'https://runescape.wiki';
+  var DATA = 'data/';
   var PAGE = 20;
   var NS_ALL = '0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|100|101|110|111|112|113|114|115|116|117|118|119|120|121|828|829';
 
@@ -334,9 +440,10 @@ body {
   var enc = encodeURIComponent;
 
   var state = {
-    q: '', profile: 'default', offset: 0, total: 0, shown: 0,
-    mode: 'search', page: null, cont: null, seq: 0, busy: false
+    q: '', profile: 'default', ns: '0', limit: 20, offset: 0, total: 0, shown: 0,
+    mode: 'search', page: null, cont: null, seq: 0, offline: false
   };
+  var savedDate = '';
 
   /* ---------------- wiki API ---------------- */
   function api(params) {
@@ -344,7 +451,7 @@ body {
     for (var k in params) { if (params[k] !== null && params[k] !== undefined) p[k] = params[k]; }
     var qs = Object.keys(p).map(function (k) { return enc(k) + '=' + enc(p[k]); }).join('&');
     var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, 20000);
+    var timer = setTimeout(function () { ctrl.abort(); }, 12000);
     return fetch(API + '?' + qs, { signal: ctrl.signal, mode: 'cors', credentials: 'omit', cache: 'no-store' })
       .then(function (r) {
         clearTimeout(timer);
@@ -352,6 +459,13 @@ body {
         return r.json();
       })
       .catch(function (e) { clearTimeout(timer); throw e; });
+  }
+
+  function localGet(url, asJson) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return asJson ? r.json() : r.text();
+    });
   }
 
   /* ---------------- formatting, the wiki's own ---------------- */
@@ -366,9 +480,7 @@ body {
     if (b < 1073741824) return (Math.round(b / 104857.6) / 10) + ' MB';
     return (Math.round(b / 107374182.4) / 10) + ' GB';
   }
-  function fmtWords(n) {
-    return (Number(n) || 0).toLocaleString('en-US') + ' words';
-  }
+  function fmtWords(n) { return (Number(n) || 0).toLocaleString('en-US') + ' words'; }
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
     'August', 'September', 'October', 'November', 'December'];
   function fmtDate(iso) {
@@ -379,7 +491,24 @@ body {
     var mm = String(d.getUTCMinutes()); if (mm.length < 2) mm = '0' + mm;
     return hh + ':' + mm + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
   }
+  function longDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
   function titleUrl(t) { return ORIGIN + '/w/' + enc(String(t).replace(/ /g, '_')); }
+  function slug(t) { return String(t).replace(/[^A-Za-z0-9._-]+/g, '_'); }
+
+  /* ---------------- saved-copy banner ---------------- */
+  function showSaved(dateIso) {
+    state.offline = true;
+    if (dateIso) savedDate = longDate(dateIso);
+    var bar = $('savedbar');
+    bar.hidden = false;
+    $('saveddate').textContent = savedDate ? 'Saved copy \u2014 last updated ' + savedDate : 'Saved copy';
+    $('savedwhy').textContent = 'The wiki is unreachable right now, so you are reading the copy stored on this site.';
+  }
+  function hideSaved() { state.offline = false; $('savedbar').hidden = true; }
 
   /* ---------------- status ---------------- */
   function status(msg, isError, retry) {
@@ -391,13 +520,14 @@ body {
     if (retry) {
       $('retry').addEventListener('click', function (e) {
         e.preventDefault();
+        hideSaved();
         if (state.mode === 'article' && state.page) openArticle(state.page, false);
         else if (state.q) doSearch(state.q, true);
       });
     }
   }
 
-  /* ---------------- results list ---------------- */
+  /* ---------------- result rows ---------------- */
   function clearResults() { $('results').innerHTML = ''; }
 
   function fullTextRow(r) {
@@ -425,16 +555,18 @@ body {
       sn.innerHTML = r.snippet;
       li.appendChild(sn);
     }
-    var data = document.createElement('div');
-    data.className = 'mw-search-result-data';
-    data.textContent = fmtSize(r.size) + ' (' + fmtWords(r.wordcount) + ') \u2013 ' + fmtDate(r.timestamp);
-    li.appendChild(data);
+    if (r.size || r.wordcount || r.timestamp) {
+      var data = document.createElement('div');
+      data.className = 'mw-search-result-data';
+      data.textContent = fmtSize(r.size) + ' (' + fmtWords(r.wordcount) + ') \u2013 ' + fmtDate(r.timestamp);
+      li.appendChild(data);
+    }
     return li;
   }
 
   function prefixRow(p) {
     var li = document.createElement('li');
-    li.className = 'mw-search-result mw-search-result-ns-' + (p.ns || 0);
+    li.className = 'mw-search-result mw-search-result-ns-0';
     var head = document.createElement('div');
     head.className = 'mw-search-result-heading';
     var a = document.createElement('a');
@@ -452,19 +584,38 @@ body {
     return li;
   }
 
-  function info(html) {
-    var el = $('results-info');
+  function info(html) { var el = $('results-info'); el.hidden = false; el.innerHTML = html; }
+  function setHeading(t) { $('heading').textContent = t; }
+
+  function note(html) {
+    var el = $('namednote');
+    if (!html) { el.hidden = true; el.innerHTML = ''; return; }
     el.hidden = false;
     el.innerHTML = html;
   }
 
-  function setHeading(t) { $('heading').textContent = t; }
+  function pager(show) {
+    $('pager').hidden = !show;
+    $('first').disabled = state.shown <= state.limit;
+    $('next').disabled = state.shown >= state.total;
+  }
 
   /* ---------------- full text search ---------------- */
   function nsFor(profile) {
     if (profile === 'images') return '6';
     if (profile === 'all') return NS_ALL;
-    return '0';
+    return state.ns;
+  }
+
+  function buildQuery(q) {
+    var parts = [q];
+    var all = ($('adv-all').value || '').trim();
+    var one = ($('adv-one').value || '').trim();
+    var none = ($('adv-none').value || '').trim();
+    if (all) parts.push(all);
+    if (one) parts.push('(' + one.split(/\s+/).join(' OR ') + ')');
+    if (none) parts.push(none.split(/\s+/).map(function (w) { return '-' + w; }).join(' '));
+    return parts.join(' ').trim();
   }
 
   function doSearch(q, reset) {
@@ -472,7 +623,6 @@ body {
     if (!q) { return; }
     state.q = q; state.mode = 'search';
     if (reset !== false) { state.offset = 0; clearResults(); state.shown = 0; }
-    state.busy = true;
     var mine = ++state.seq;
     $('searchview').hidden = false;
     $('articleview').hidden = true;
@@ -483,35 +633,49 @@ body {
     $('tabs').hidden = false;
     markTab();
     status('Searching the wiki\u2026');
+    var query = buildQuery(q);
     api({
-      action: 'query', list: 'search', srsearch: q, srlimit: PAGE,
+      action: 'query', list: 'search', srsearch: query, srlimit: state.limit,
       sroffset: state.offset, srnamespace: nsFor(state.profile),
       srprop: 'snippet|titlesnippet|timestamp|wordcount|size|redirecttitle'
     }).then(function (j) {
       if (mine !== state.seq) return;
-      state.busy = false;
+      hideSaved();
       var res = (j.query && j.query.search) || [];
       state.total = (j.query && j.query.searchinfo && j.query.searchinfo.totalhits) || 0;
       if (reset !== false) clearResults();
       res.forEach(function (r) { $('results').appendChild(fullTextRow(r)); });
       state.shown += res.length;
+      status('');
       if (!res.length && state.shown === 0) {
-        status('');
-        info('No results found for \u201c' + esc(q) + '\u201d.');
-        $('morewrap').hidden = true;
+        info('');
+        note('');
+        $('namednote').hidden = false;
+        $('namednote').textContent = 'There were no results matching the query.';
+        pager(false);
+        pushUrl();
         return;
       }
-      status('');
-      info('Results <strong>1 \u2013 ' + state.shown + '</strong> of <strong>' +
+      info('Results <strong>' + (state.shown ? 1 : 0) + ' \u2013 ' + state.shown + '</strong> of <strong>' +
         state.total.toLocaleString('en-US') + '</strong>');
-      $('morewrap').hidden = state.shown >= state.total;
+      namedNote(q);
+      $('morewrap').hidden = true;
+      pager(true);
       pushUrl();
     }).catch(function () {
       if (mine !== state.seq) return;
-      state.busy = false;
-      status('The wiki could not be reached.', true, true);
-      $('morewrap').hidden = true;
+      offlineSearch(query, q);
     });
+  }
+
+  function namedNote(q) {
+    api({ action: 'query', titles: q, redirects: '1' }).then(function (j) {
+      var pg = j.query && j.query.pages && j.query.pages[0];
+      if (pg && !pg.missing && !pg.invalid) {
+        note('There is a page named "<a href="' + esc(titleUrl(pg.title)) + '">' + esc(pg.title) +
+          '</a>" on RuneScape Wiki. See also the other search results found.');
+      } else { note(''); }
+    }).catch(function () { note(''); });
   }
 
   /* ---------------- prefix (search-as-you-type) ---------------- */
@@ -527,14 +691,17 @@ body {
     $('backlink').hidden = false;
     $('siteSub').hidden = true;
     $('tabs').hidden = true;
+    $('pager').hidden = true;
+    note('');
     setHeading('Search results');
     var params = {
       action: 'query', generator: 'prefixsearch', gpssearch: q, gpslimit: PAGE,
-      gpsnamespace: '0', prop: 'description'
+      gpsnamespace: state.ns, prop: 'description'
     };
     if (more && state.cont) params.gpscontinue = state.cont;
     api(params).then(function (j) {
       if (mine !== state.seq) return;
+      hideSaved();
       var pages = (j.query && j.query.pages) || [];
       pages = pages.slice().sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
       if (!more) clearResults();
@@ -547,7 +714,88 @@ body {
       $('morewrap').hidden = !state.cont;
     }).catch(function () {
       if (mine !== state.seq) return;
-      status('The wiki could not be reached.', true, true);
+      offlinePrefix(q, more);
+    });
+  }
+
+  /* ---------------- saved copy: titles ---------------- */
+  var shardCache = {};
+  function shardKey(q) {
+    var c = (q || '').charAt(0).toLowerCase();
+    return (/^[a-z]$/.test(c) ? c : '_');
+  }
+  function loadShard(key) {
+    if (shardCache[key]) return Promise.resolve(shardCache[key]);
+    return localGet(DATA + 'titles/' + key + '.txt', false).then(function (txt) {
+      shardCache[key] = txt.split('\n').filter(Boolean);
+      return shardCache[key];
+    });
+  }
+  function loadTitlesIndex() {
+    if (loadTitlesIndex.p) return loadTitlesIndex.p;
+    loadTitlesIndex.p = localGet(DATA + 'titles/index.json', true).catch(function () { return null; });
+    return loadTitlesIndex.p;
+  }
+  function loadPagesIndex() {
+    if (loadPagesIndex.p) return loadPagesIndex.p;
+    loadPagesIndex.p = localGet(DATA + 'pages/index.json', true).catch(function () { return null; });
+    return loadPagesIndex.p;
+  }
+
+  function offlinePrefix(q, more) {
+    var mine = state.seq;
+    loadTitlesIndex().then(function (idx) {
+      return loadShard(shardKey(q)).then(function (all) {
+        var ql = q.toLowerCase();
+        var hits = all.filter(function (t) { return t.toLowerCase().indexOf(ql) === 0; });
+        if (mine !== state.seq) return;
+        showSaved(idx && idx.generated);
+        if (!more) clearResults();
+        var start = more ? $('results').children.length : 0;
+        hits.slice(start, start + PAGE).forEach(function (t) {
+          $('results').appendChild(prefixRow({ title: t, description: '' }));
+        });
+        var shown = $('results').children.length;
+        info('Pages starting with \u201c' + esc(q) + '\u201d \u2013 <strong>' + shown + '</strong> shown');
+        status('');
+        $('more').textContent = 'Show more pages';
+        $('morewrap').hidden = shown >= hits.length;
+      });
+    }).catch(function () {
+      status('The wiki is unreachable and the saved copy could not be read.', true, true);
+    });
+  }
+
+  function offlineSearch(query, q) {
+    var mine = state.seq;
+    Promise.all([loadPagesIndex(), loadTitlesIndex()]).then(function (r) {
+      var pages = (r[0] && r[0].pages) || {};
+      var idx = r[1];
+      if (mine !== state.seq) return;
+      showSaved((r[0] && r[0].generated) || (idx && idx.generated));
+      clearResults();
+      var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+      var titles = Object.keys(pages).filter(function (t) {
+        var lt = t.toLowerCase();
+        return words.every(function (w) { return lt.indexOf(w) !== -1; });
+      });
+      titles.slice(0, 50).forEach(function (t) {
+        $('results').appendChild(prefixRow({ title: t, description: 'Saved copy of the page' }));
+      });
+      state.shown = titles.length;
+      state.total = titles.length;
+      if (!titles.length) {
+        info('');
+        note('No saved page matches \u201c' + q + '\u201d. Only the saved pages can be searched while the wiki is unreachable.');
+      } else {
+        info('<strong>' + titles.length + '</strong> saved page' + (titles.length === 1 ? '' : 's') + ' matching \u201c' + esc(q) + '\u201d');
+        note('');
+      }
+      status('');
+      pager(false);
+      $('morewrap').hidden = true;
+    }).catch(function () {
+      status('The wiki is unreachable and the saved copy could not be read.', true, true);
     });
   }
 
@@ -586,6 +834,25 @@ body {
     return root.innerHTML;
   }
 
+  function showArticle(html, displayTitle, title, redirected) {
+    $('article-body').innerHTML = html;
+    var holder = document.createElement('div');
+    holder.innerHTML = displayTitle || esc(title);
+    $('heading').innerHTML = holder.innerHTML;
+    $('contentSub').innerHTML = redirected
+      ? '<div id="mw-content-subtitle">(Redirected from <a href="' + esc(titleUrl(redirected)) + '" class="mw-redirect" title="' +
+        esc(redirected) + '">' + esc(redirected) + '</a>)</div>'
+      : '<div id="mw-content-subtitle"></div>';
+    $('orig').href = titleUrl(title);
+    $('searchview').hidden = true;
+    $('articleview').hidden = false;
+    $('siteSub').hidden = false;
+    $('resultlink').hidden = false;
+    $('backlink').hidden = true;
+    status('');
+    window.scrollTo(0, 0);
+  }
+
   function openArticle(title, push) {
     title = String(title || '').trim();
     if (!title) return;
@@ -598,30 +865,48 @@ body {
     }).then(function (j) {
       if (mine !== state.seq) return;
       if (!j.parse) throw new Error('missing page');
-      var p = j.parse;
-      $('article-body').innerHTML = absolutize(p.text || '');
-      var dt = p.displaytitle || title;
-      var holder = document.createElement('div');
-      holder.innerHTML = dt;
-      $('heading').innerHTML = holder.innerHTML;
-      var redirected = p.redirects && p.redirects[0] && p.redirects[0].from;
-      $('contentSub').innerHTML = redirected
-        ? '<div id="mw-content-subtitle">(Redirected from <a href="' + esc(titleUrl(redirected)) + '" class="mw-redirect" title="' +
-          esc(redirected) + '">' + esc(redirected) + '</a>)</div>'
-        : '<div id="mw-content-subtitle"></div>';
-      $('orig').href = titleUrl(p.title || title);
-      $('searchview').hidden = true;
-      $('articleview').hidden = false;
-      $('siteSub').hidden = false;
-      $('resultlink').hidden = false;
-      $('backlink').hidden = true;
-      status('');
-      window.scrollTo(0, 0);
+      hideSaved();
+      showArticle(absolutize(j.parse.text || ''), j.parse.displaytitle, j.parse.title || title,
+        j.parse.redirects && j.parse.redirects[0] && j.parse.redirects[0].from);
       if (push !== false) pushUrl();
-      if (window.RS3C && window.RS3C.hit) { /* page open already counted */ }
     }).catch(function () {
       if (mine !== state.seq) return;
-      status('The wiki could not be reached.', true, true);
+      offlineArticle(title, push);
+    });
+  }
+
+  function offlineArticle(title, push) {
+    loadPagesIndex().then(function (idx) {
+      var pages = (idx && idx.pages) || {};
+      var hit = pages[title] || pages[title.replace(/_/g, ' ')];
+      if (!hit) {
+        var lower = title.toLowerCase();
+        Object.keys(pages).some(function (k) {
+          if (k.toLowerCase() === lower) { hit = pages[k]; title = k; return true; }
+          return false;
+        });
+      }
+      showSaved(idx && idx.generated);
+      if (!hit) {
+        status('');
+        $('article-body').innerHTML = '<p><strong>' + esc(title) + '</strong> is not in the saved copy, and the wiki is unreachable right now.</p>' +
+          '<p><a href="' + esc(titleUrl(title)) + '" target="_blank" rel="noopener noreferrer">Open it on the wiki</a> when the wiki is back, or search for one of the saved pages.</p>';
+        $('searchview').hidden = true;
+        $('articleview').hidden = false;
+        $('siteSub').hidden = false;
+        $('resultlink').hidden = false;
+        $('backlink').hidden = true;
+        $('heading').textContent = title;
+        $('contentSub').innerHTML = '<div id="mw-content-subtitle"></div>';
+        $('orig').href = titleUrl(title);
+        return;
+      }
+      return localGet(DATA + 'pages/' + hit.file, false).then(function (html) {
+        showArticle(html, esc(title), title, null);
+        if (push !== false) pushUrl();
+      });
+    }).catch(function () {
+      status('The wiki is unreachable and the saved copy could not be read.', true, true);
     });
   }
 
@@ -646,9 +931,11 @@ body {
     if (profile === 'images' || profile === 'all') state.profile = profile;
     if (page) { $('q').value = page.replace(/_/g, ' '); openArticle(page.replace(/_/g, ' '), false); return; }
     if (q) { $('q').value = q; doSearch(q, true); return; }
+    loadTitlesIndex().then(function (idx) {
+      if (idx && idx.generated) $('savedwhen').textContent = 'Saved copy: ' + longDate(idx.generated);
+    });
   }
 
-  /* ---------------- tabs ---------------- */
   function markTab() {
     Array.prototype.forEach.call($('tabs').querySelectorAll('li[data-profile]'), function (li) {
       if (li.getAttribute('data-profile') === state.profile) li.className = 'current';
@@ -668,21 +955,57 @@ body {
   $('q').addEventListener('input', function () {
     var q = this.value.trim();
     if (tTimer) clearTimeout(tTimer);
-    if (!q) { clearResults(); $('results-info').hidden = true; $('morewrap').hidden = true; setHeading('Search'); status(''); return; }
+    if (!q) {
+      clearResults(); $('results-info').hidden = true; $('morewrap').hidden = true;
+      $('pager').hidden = true; note(''); setHeading('Search'); status(''); return;
+    }
     tTimer = setTimeout(function () { doPrefix(q, false); }, 220);
   });
 
   $('more').addEventListener('click', function () {
     if (state.mode === 'article') return;
-    if ($('tabs').hidden) doPrefix(state.q, true);
-    else { state.offset = state.shown; doSearch(state.q, false); }
+    if (state.offline) offlinePrefix(state.q, true);
+    else doPrefix(state.q, true);
+  });
+
+  $('advtoggle').addEventListener('click', function () {
+    var body = $('advbody');
+    var open = body.hidden;
+    body.hidden = !open;
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  $('nsselect').addEventListener('change', function () {
+    state.ns = this.value;
+    if (state.q) doSearch(state.q, true);
+  });
+
+  $('limit').addEventListener('change', function () {
+    state.limit = Number(this.value) || 20;
+    if (state.q) doSearch(state.q, true);
+  });
+
+  $('next').addEventListener('click', function () {
+    if (state.offline) { return; }
+    state.offset = state.shown;
+    doSearch(state.q, false);
+  });
+
+  $('first').addEventListener('click', function () {
+    if (state.offline) { return; }
+    state.offset = 0;
+    doSearch(state.q, true);
+    window.scrollTo(0, 0);
   });
 
   $('resultlink').addEventListener('click', function (e) {
     e.preventDefault();
     if (history.length > 1) history.back();
     else if (state.q) doSearch(state.q, true);
-    else { $('articleview').hidden = true; $('searchview').hidden = false; $('resultlink').hidden = true; $('backlink').hidden = false; }
+    else {
+      $('articleview').hidden = true; $('searchview').hidden = false;
+      $('resultlink').hidden = true; $('backlink').hidden = false;
+    }
   });
 
   $('tabs').addEventListener('click', function (e) {
@@ -695,6 +1018,14 @@ body {
     state.profile = prof;
     markTab();
     if (state.q) doSearch(state.q, true);
+  });
+
+  $('trywiki').addEventListener('click', function (e) {
+    e.preventDefault();
+    hideSaved();
+    if (state.mode === 'article' && state.page) openArticle(state.page, false);
+    else if (state.q) doSearch(state.q, true);
+    else status('');
   });
 
   $('mw-content-text').addEventListener('click', function (e) {
@@ -725,14 +1056,14 @@ body {
     else {
       state.mode = 'search'; state.q = ''; state.page = null;
       $('q').value = ''; clearResults(); $('results-info').hidden = true;
-      $('morewrap').hidden = true; $('articleview').hidden = true;
-      $('searchview').hidden = false; $('resultlink').hidden = true;
-      $('backlink').hidden = false; $('siteSub').hidden = true;
+      $('morewrap').hidden = true; $('pager').hidden = true; note('');
+      $('articleview').hidden = true; $('searchview').hidden = false;
+      $('resultlink').hidden = true; $('backlink').hidden = false; $('siteSub').hidden = true;
       setHeading('Search'); status('');
     }
   });
 
-  /* ---------------- credit modal + visit counter ---------------- */
+  /* ---------------- credit modal ---------------- */
   (function () {
     var credit = $('credit');
     if (!credit) return;
