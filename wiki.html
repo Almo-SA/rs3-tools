@@ -108,6 +108,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -1347,6 +1351,26 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     return root.innerHTML;
   }
 
+  /* Saved-copy pages keep the wiki's own root-relative links, which would
+     point at this site. Make every href and src absolute to the wiki. */
+  function normalizeLinks(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('[href],[src]'), function (n) {
+      ['href', 'src'].forEach(function (at) {
+        var v = n.getAttribute(at);
+        if (v && v.charAt(0) === '/' && v.charAt(1) !== '/') n.setAttribute(at, ORIGIN + v);
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[srcset]'), function (n) {
+      var v = n.getAttribute('srcset');
+      if (!v) return;
+      n.setAttribute('srcset', v.split(',').map(function (part) {
+        var t = part.trim();
+        return t.charAt(0) === '/' && t.charAt(1) !== '/' ? ORIGIN + t : t;
+      }).join(', '));
+    });
+  }
+
   /* Wide tables keep their shape and scroll inside their own box, so the page
      itself never scrolls sideways on a phone. Tables nested in another table,
      or inside the infobox, are left alone: their parent already scrolls. */
@@ -1375,6 +1399,7 @@ body { background: #0f1216 !important; color: #e8dcc0; }
 
   function showArticle(html, displayTitle, title, redirected) {
     $('article-body').innerHTML = html;
+    normalizeLinks($('article-body'));
     wrapTables();
     chipImages();
     initSortables();
