@@ -5549,7 +5549,7 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
 
   var A = "https://abacus.jasoncameron.dev", NS = "almo-s-rs3-tools";
   var B = "https://countapi.mileshilliard.com/api/v1", BP = "almo-rs3-tools-";
-  var OWNER = "rs3owner.v1", TIMEOUT = 2000, GET_TIMEOUT = 8000, HWM = "rs3count.hw.v1";
+  var OWNER = "rs3owner.v1", TIMEOUT = 2000, GET_TIMEOUT = 8000, RETRY_TIMEOUT = 5000, HWM = "rs3count.hw.v1";
   function race(p) {
     return Promise.race([p, new Promise(function (res) { setTimeout(function () { res(null); }, TIMEOUT); })]);
   }
@@ -5595,12 +5595,14 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
       if (cur === null || v > cur) { all[k] = v; window.localStorage.setItem(HWM, JSON.stringify(all)); }
     } catch (e) { /* ignore */ }
   }
+  var slowA = 0;
   function rawGet(k, ms) {
     return Promise.all([getA(k, ms), getB(k, ms)]).then(function (r) {
+      if (typeof r[0] !== "number") slowA++;
       var vals = r.filter(function (x) { return typeof x === "number"; });
-      if (!vals.length) return null;
+      if (!vals.length) return { v: null, missing: 2 };
       var v = Math.max.apply(null, vals);
-      return v < 0 ? 0 : v;
+      return { v: v < 0 ? 0 : v, missing: 2 - vals.length };
     });
   }
   function hitA(k) {
@@ -5623,21 +5625,22 @@ html, body, html.ds-sheet-frame, html.ds-sheet-frame body { overscroll-behavior-
   }
   function get(k) {
     var hw = hwGet(k);
-    return rawGet(k, GET_TIMEOUT).then(function (v) {
-      if (v === null) {
+    return rawGet(k, GET_TIMEOUT).then(function (r1) {
+      if (r1.v === null) {
         if (hw !== null) return hw;
         throw new Error("counter unavailable");
       }
-      if (hw !== null && v < hw) {
-        // one source may still be behind: give it a second, longer read before showing anything lower
-        return rawGet(k, GET_TIMEOUT).then(function (v2) {
-          var best = Math.max(v, (typeof v2 === "number" ? v2 : v), hw);
-          hwSet(k, best);
-          return best;
-        });
-      }
-      hwSet(k, v);
-      return v;
+      // a source that timed out is usually only slower, and it is the one holding the higher
+      // number: read it once more before showing anything below what this device has seen
+      var retry = (r1.missing > 0 && slowA < 3) || (hw !== null && r1.v < hw);
+      if (!retry) { hwSet(k, r1.v); return r1.v; }
+      return rawGet(k, RETRY_TIMEOUT).then(function (r2) {
+        var best = r1.v;
+        if (r2 && typeof r2.v === "number" && r2.v > best) best = r2.v;
+        if (hw !== null && hw > best) best = hw;
+        hwSet(k, best);
+        return best;
+      });
     });
   }
   function claim(k) {
