@@ -50,8 +50,10 @@
     if (!watched) return origFetch(input, init);
     var forced = '';
     try { forced = localStorage.getItem(BLOCK) || ''; } catch (e) {}
-    if (forced && url.indexOf(forced) >= 0) return Promise.reject(new TypeError('blocked (test)'));
-    return origFetch(input, init).then(function (r) {
+    var p = (forced && url.indexOf(forced) >= 0)
+      ? Promise.reject(new TypeError('blocked (test)'))
+      : origFetch(input, init);
+    return p.then(function (r) {
       if (r && r.ok) {
         try {
           r.clone().text().then(function (t) {
