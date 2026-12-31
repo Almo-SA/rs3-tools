@@ -116,6 +116,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -1859,11 +1863,26 @@ body { background: #0f1216 !important; color: #e8dcc0; }
   (function () {
     var credit = $('credit');
     if (!credit) return;
+    var box = $('creditbox');
     var open = false;
+
+    function onKey(e) {
+      if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) {
+        e.preventDefault();
+        closeCard();
+      }
+    }
+
+    function closeCard() {
+      open = false;
+      box.innerHTML = '';
+      document.removeEventListener('keydown', onKey);
+      try { credit.focus(); } catch (err) {}
+    }
+
     credit.addEventListener('click', function () {
-      var box = $('creditbox');
-      open = !open;
-      if (!open) { box.innerHTML = ''; return; }
+      if (open) { closeCard(); return; }
+      open = true;
       box.innerHTML = '<div class="stuck-modal" role="dialog" aria-label="About Almo S">' +
         '<div class="stuck-modal-card">' +
         '<img class="stuck-modal-img" src="' + AVATAR_BIG + '" alt="Almo S, my RuneScape 3 character">' +
@@ -1871,9 +1890,9 @@ body { background: #0f1216 !important; color: #e8dcc0; }
         '<div class="stuck-modal-text">RuneScape 3 player and YouTube creator.</div>' +
         '<a class="stuck-modal-link" href="https://www.youtube.com/@AlmodatherS" target="_blank" rel="noopener noreferrer">My YouTube channel</a>' +
         '<button class="stuck-modal-close" type="button">Close</button></div></div>';
-      box.querySelector('.stuck-modal-close').addEventListener('click', function () {
-        open = false; box.innerHTML = '';
-      });
+      box.querySelector('.stuck-modal-close').addEventListener('click', closeCard);
+      document.addEventListener('keydown', onKey);
+      try { box.querySelector('.stuck-modal-close').focus(); } catch (err) {}
     });
   })();
 
