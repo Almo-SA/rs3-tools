@@ -48,6 +48,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -223,6 +227,183 @@ body {
 #article-body .rsw-infobox,
 #article-body .infobox,
 #article-body .infobox-item { overflow-y: visible !important; }
+
+/* ===================================================================
+   Dark theme in the hub's identity: same layout as the wiki, hub colours.
+   The wiki's own CSS is driven by these variables, so most of the flip
+   happens here; the rest are explicit overrides for hard-coded colours.
+   =================================================================== */
+:root, body {
+  --body-background-color: #0f1216 !important;
+  --body-background-image: none !important;
+  --body-main: #171b21 !important;
+  --body-light: #12151a !important;
+  --body-mid: #1b2027 !important;
+  --body-mid-dark: #8a6d2f !important;
+  --body-mid-darker: #a8863a !important;
+  --body-dark: #c9a24a !important;
+  --body-border: #3a3226 !important;
+  --body-border-dark: #5a4a28 !important;
+  --body-header-border: #3a3226 !important;
+  --text-color: #e8dcc0 !important;
+  --base-text-color: #e8dcc0 !important;
+  --base-heading-color: #f5d37a !important;
+  --base-heading-border: #5a4a28 !important;
+  --link-color: #d77be8 !important;
+  --background-link-color: #d77be8 !important;
+  --redlink-color: #e08a7d !important;
+  --byline-color: #a99c80 !important;
+  --subtle-color: #8a8068 !important;
+  --background-text-color: #cfc3a6 !important;
+  --search-box: #12151a !important;
+  --button-background: #8a6d2f !important;
+  --button-color: #f5d37a !important;
+  --mw-code-background-color: #0f1114 !important;
+  --infobox-header-text-color: #f5d37a !important;
+  --rsw-blue: #8a6d2f !important;
+  --color-base: #e8dcc0 !important;
+  color-scheme: dark;
+}
+
+body { background: #0f1216 !important; color: #e8dcc0; }
+
+#content.mw-body {
+  background: #171b21 !important;
+  border: 2px solid #8a6d2f !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 0 0 2px #14110a, inset 0 0 0 3px #4a3a1a, 0 3px 10px rgba(0,0,0,.55) !important;
+}
+#firstHeading, .firstHeading {
+  color: #f5d37a !important;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif !important;
+  font-style: italic;
+  text-shadow: 0 2px 0 #000;
+  border-bottom: 1px solid #5a4a28 !important;
+  background: none !important;
+}
+#siteSub { color: #a99c80 !important; font-style: italic; }
+#contentSub, #mw-content-subtitle, #contentSub2 { color: #a99c80 !important; }
+
+/* links */
+#mw-content-text a, #article-body a, .mw-search-result-heading a, .mw-search-result a,
+.mw-parser-output a { color: #d77be8 !important; }
+#mw-content-text a:visited, .mw-parser-output a:visited { color: #c39ad4 !important; }
+#mw-content-text a:hover, .mw-parser-output a:hover { color: #f0cf6e !important; }
+.mw-parser-output a.new, .mw-parser-output a.new:visited { color: #e08a7d !important; }
+
+/* headings inside an article */
+.mw-parser-output h1, .mw-parser-output h2, .mw-parser-output h3,
+.mw-parser-output h4, .mw-parser-output h5, .mw-parser-output h6,
+.mw-parser-output .mw-heading {
+  color: #f5d37a !important;
+  border-bottom-color: #5a4a28 !important;
+  background: none !important;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif !important;
+}
+.mw-parser-output .mw-headline { color: #f5d37a !important; }
+
+/* tables */
+.mw-parser-output table, .mw-parser-output .wikitable {
+  background: #14171b !important;
+  border-color: #3a3226 !important;
+  color: #e8dcc0 !important;
+}
+.mw-parser-output th, .mw-parser-output .wikitable th {
+  background: #1b2027 !important;
+  color: #f5d37a !important;
+  border-color: #3a3226 !important;
+}
+.mw-parser-output td, .mw-parser-output .wikitable td {
+  background: #14171b !important;
+  color: #e8dcc0 !important;
+  border-color: #3a3226 !important;
+}
+.mw-parser-output tr:hover td { background: #1a1f26 !important; }
+
+/* infobox */
+.mw-parser-output .infobox, .mw-parser-output .rsw-infobox,
+.mw-parser-output .infobox-item, .mw-parser-output .infobox-bonuses {
+  background: #1b2027 !important;
+  border: 1px solid #5a4a28 !important;
+  color: #e8dcc0 !important;
+}
+.mw-parser-output .infobox th, .mw-parser-output .rsw-infobox th,
+.mw-parser-output .infobox-title, .mw-parser-output .infobox-header,
+.mw-parser-output .infobox-image {
+  background: linear-gradient(180deg, #2b3036 0%, #1e2227 100%) !important;
+  color: #f5d37a !important;
+  border-color: #5a4a28 !important;
+}
+.mw-parser-output .infobox td, .mw-parser-output .rsw-infobox td {
+  background: #14171b !important;
+  border-color: #3a3226 !important;
+}
+
+/* images: a light chip so white-background item pictures sit well on the dark page */
+.mw-parser-output img, #article-body img {
+  background: #f4efe2;
+  border-radius: 3px;
+  padding: 1px;
+  box-sizing: content-box;
+}
+.mw-parser-output .thumbinner { background: #1b2027 !important; border-color: #5a4a28 !important; }
+.mw-parser-output .thumbcaption, .mw-parser-output .gallerytext { color: #cfc3a6 !important; }
+
+/* table of contents */
+.mw-parser-output #toc, .mw-parser-output .toc, #toc.toc {
+  background: #1b2027 !important;
+  border: 1px solid #5a4a28 !important;
+  color: #e8dcc0 !important;
+}
+.mw-parser-output .tocnumber { color: #a99c80 !important; }
+
+/* notices */
+.mw-parser-output .hatnote, .mw-parser-output .ambox, .mw-parser-output .messagebox,
+.mw-parser-output .navbox, .mw-parser-output .metadata {
+  background: #1b2027 !important;
+  border-color: #5a4a28 !important;
+  color: #cfc3a6 !important;
+}
+.mw-parser-output .references, .mw-parser-output .mw-references-wrap,
+.mw-parser-output .reference { color: #cfc3a6 !important; }
+.mw-parser-output hr { border-color: #5a4a28 !important; }
+
+/* search page controls */
+#searchform .cdx-text-input { background: #12151a !important; border-color: #5a4a28 !important; }
+#searchform .cdx-text-input__input {
+  background: #12151a !important; color: #f2e6c9 !important; border-color: #5a4a28 !important;
+}
+#searchform .cdx-text-input__input::placeholder { color: #8a8068 !important; }
+#searchform .cdx-search-input__end-button {
+  background: linear-gradient(180deg, #2b3036 0%, #1e2227 100%) !important;
+  border: 2px solid #8a6d2f !important; color: #f5d37a !important;
+}
+#searchform .cdx-search-input__end-button:hover,
+#searchform .cdx-search-input__end-button:focus { border-color: #f0cf6e !important; color: #ffe9a8 !important; }
+.mw-search-advanced, .mw-search-ns {
+  background: #1b2027 !important; border-color: #3a3226 !important; color: #e8dcc0 !important;
+}
+.adv-head { color: #f5d37a !important; }
+.adv-body input, #limit, .mw-search-ns select {
+  background: #12151a !important; color: #f2e6c9 !important; border-color: #5a4a28 !important;
+}
+.mw-search-profile-tabs { background: #1b2027 !important; border-color: #3a3226 !important; }
+.mw-search-profile-tabs a { color: #cfc3a6 !important; }
+.mw-search-profile-tabs li.current a { color: #f5d37a !important; font-weight: 700; }
+.results-info, .mw-search-note, .mw-search-result-data, .searchresult { color: #cfc3a6 !important; }
+.mw-search-result-heading a { color: #d77be8 !important; }
+.searchmatch { background: rgba(215,123,232,.18) !important; color: #f5d37a !important; font-weight: 700; }
+.searchalttitle, .searchalttitle a { color: #a99c80 !important; }
+.mw-search-results { border-color: #3a3226 !important; }
+.mw-search-result { border-color: #2a2620 !important; }
+#morewrap .cdx-button, .cdx-table-pager .cdx-button {
+  background: linear-gradient(180deg, #2b3036 0%, #1e2227 100%) !important;
+  border: 1px solid #8a6d2f !important; color: #f5d37a !important;
+}
+#morewrap .cdx-button:hover, .cdx-table-pager .cdx-button:hover { border-color: #f0cf6e !important; }
+.wk-status { color: #cfc3a6 !important; }
+.wk-status a { color: #d77be8 !important; }
+.wk-status.is-error { color: #e08a7d !important; }
 
 </style>
 </head>
