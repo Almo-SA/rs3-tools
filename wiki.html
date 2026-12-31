@@ -68,6 +68,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -428,6 +432,23 @@ body { background: #0f1216 !important; color: #e8dcc0; }
 #article-body th .wk-arrow { color: #f5d37a; font-size: .8em; }
 #article-body th.headerSortUp, #article-body th.headerSortDown { color: #ffe9a8 !important; }
 #article-body th.headerSortUp a, #article-body th.headerSortDown a { color: #ffe9a8 !important; }
+
+/* wiki widgets inside articles, on the dark theme */
+.mw-parser-output input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.mw-parser-output textarea,
+.mw-parser-output select {
+  background: #12151a !important; color: #f2e6c9 !important; border: 1px solid #5a4a28 !important;
+}
+.mw-parser-output .oo-ui-buttonElement-button,
+.mw-parser-output .mw-ui-button,
+.mw-parser-output button.cdx-button,
+.mw-parser-output .oo-ui-inputWidget-input[type=submit] {
+  background: linear-gradient(180deg, #2b3036 0%, #1e2227 100%) !important;
+  color: #f5d37a !important;
+  border: 1px solid #8a6d2f !important;
+  text-shadow: none !important;
+}
+.mw-parser-output .oo-ui-buttonElement-button .oo-ui-labelElement-label { color: #f5d37a !important; }
 
 </style>
 </head>
