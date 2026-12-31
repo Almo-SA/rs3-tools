@@ -1,6 +1,78 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* rs3 offline cache */
+/* rs3 hub: keep the last good answer from the wiki/price APIs and show it, with its time, when the source is blocked or down. */
+(function () {
+  var KEY = 'rs3cache.v1';
+  var HOSTS = ['prices.runescape.wiki', 'api.weirdgloop.org', 'api.w60pengu.in', 'api.allorigins.win', 'api.codetabs.com'];
+  var BLOCK = 'rs3cache.block';        /* test hook: a host substring to force the blocked path */
+  var origFetch = window.fetch ? window.fetch.bind(window) : null;
+  if (!origFetch) return;
+
+  function readAll() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function writeAll(m) { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {} }
+  function stamp(t) {
+    try {
+      return new Date(t).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return new Date(t).toUTCString(); }
+  }
+  function banner(t) {
+    if (document.getElementById('rs3-cache-note')) return;
+    function draw() {
+      if (document.getElementById('rs3-cache-note')) return;
+      var d = document.createElement('div');
+      d.id = 'rs3-cache-note';
+      d.setAttribute('role', 'status');
+      d.style.cssText = 'position:sticky;top:0;z-index:2147483000;margin:0;padding:8px 12px;background:#2b2210;color:#f5d37a;border-bottom:2px solid #8a6d2f;font:600 13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center';
+      d.innerHTML = 'Showing saved data. Last updated: ' + stamp(t) + '. <a href="" style="color:#ffe9a8">Reload</a>';
+      d.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); location.reload(); });
+      (document.body || document.documentElement).insertBefore(d, (document.body || document.documentElement).firstChild);
+    }
+    if (document.body) draw(); else document.addEventListener('DOMContentLoaded', draw);
+  }
+  function pick(url) {
+    var m = readAll();
+    if (m[url]) return m[url];
+    var u;
+    try { u = new URL(url, location.href); } catch (e) { return null; }
+    var best = null;
+    Object.keys(m).forEach(function (k) {
+      var c;
+      try { c = new URL(k, location.href); } catch (e) { return; }
+      if (c.host === u.host && c.pathname === u.pathname && (!best || m[k].t > best.t)) best = m[k];
+    });
+    return best;
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    var watched = HOSTS.some(function (h) { return url.indexOf(h) >= 0; });
+    if (!watched) return origFetch(input, init);
+    var forced = '';
+    try { forced = localStorage.getItem(BLOCK) || ''; } catch (e) {}
+    if (forced && url.indexOf(forced) >= 0) return Promise.reject(new TypeError('blocked (test)'));
+    return origFetch(input, init).then(function (r) {
+      if (r && r.ok) {
+        try {
+          r.clone().text().then(function (t) {
+            var m = readAll();
+            m[url] = { t: Date.now(), body: t, ct: r.headers.get('content-type') || 'application/json' };
+            writeAll(m);
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      return r;
+    }).catch(function (err) {
+      var c = pick(url);
+      if (!c) throw err;
+      banner(c.t);
+      return new Response(c.body, { status: 200, statusText: 'OK (saved)', headers: { 'Content-Type': c.ct || 'application/json' } });
+    });
+  };
+})();
+
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ifaba and the banana of knowledge — RS3 guide</title>
