@@ -80,6 +80,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -1358,12 +1362,15 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     if (profile === 'images' || profile === 'all') state.profile = profile;
     if (page) { $('q').value = page.replace(/_/g, ' '); openArticle(page.replace(/_/g, ' '), false); return; }
     if (q) { $('q').value = q; doSearch(q, true); return; }
+    fillSavedDate();
+  }
+
+  function fillSavedDate() {
     loadTitlesIndex().then(function (idx) {
-      if (idx && idx.generated) {
-        $('savedwhen').textContent = 'Saved copy: ' + longDate(idx.generated);
-        var fd = $('footdate');
-        if (fd) fd.textContent = longDate(idx.generated);
-      }
+      if (!idx || !idx.generated) return;
+      var d = longDate(idx.generated);
+      var sw = $('savedwhen'); if (sw) sw.textContent = 'Saved copy: ' + d;
+      var fd = $('footdate'); if (fd) fd.textContent = d;
     });
   }
 
@@ -1624,6 +1631,7 @@ body { background: #0f1216 !important; color: #e8dcc0; }
 
   if (window.RS3C && window.RS3C.track) window.RS3C.track('wiki');
 
+  fillSavedDate();
   fromUrl();
 })();
 
