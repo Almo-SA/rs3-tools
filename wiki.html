@@ -100,6 +100,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -639,11 +643,15 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     margin: 12px 0 !important;
     overflow-x: auto !important;
   }
-  #article-body table {
-    display: block !important;
-    max-width: 100% !important;
+  /* the wiki marks wide tables with an inline min-width, so the table keeps
+     its shape and scrolls inside this wrapper instead of pushing the page */
+  #article-body .wk-scroll {
     overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100% !important;
+    margin: 10px 0;
   }
+  #article-body table { max-width: none; }
   #article-body .thumb { float: none !important; margin: 10px auto !important; }
 }
 
@@ -1326,6 +1334,24 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     return root.innerHTML;
   }
 
+  /* Wide tables keep their shape and scroll inside their own box, so the page
+     itself never scrolls sideways on a phone. Tables nested in another table,
+     or inside the infobox, are left alone: their parent already scrolls. */
+  function wrapTables() {
+    var body = $('article-body');
+    if (!body) return;
+    Array.prototype.forEach.call(body.querySelectorAll('table'), function (t) {
+      var p = t.parentElement;
+      if (!p || p.classList.contains('wk-scroll')) return;
+      if (p.closest('table')) return;
+      if (t.closest('.infobox, .rsw-infobox')) return;
+      var w = document.createElement('div');
+      w.className = 'wk-scroll';
+      p.insertBefore(w, t);
+      w.appendChild(t);
+    });
+  }
+
   function chipImages() {
     Array.prototype.forEach.call($('article-body').querySelectorAll('img'), function (im) {
       function mark() { im.classList.add('wk-loaded'); }
@@ -1336,6 +1362,7 @@ body { background: #0f1216 !important; color: #e8dcc0; }
 
   function showArticle(html, displayTitle, title, redirected) {
     $('article-body').innerHTML = html;
+    wrapTables();
     chipImages();
     initSortables();
     var holder = document.createElement('div');
