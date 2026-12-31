@@ -64,6 +64,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -235,11 +239,6 @@ body {
 .savedbar .hubbtn { min-height: 34px; padding: 0 12px; font-size: 13px; }
 @media (max-width: 1040px) { .savedbar { margin-left: 8px; margin-right: 8px; } }
 
-/* keep one scrollbar: wiki infoboxes get a vertical inner scroll on narrow screens */
-#article-body .rsw-infobox,
-#article-body .infobox,
-#article-body .infobox-item { overflow-y: visible !important; }
-
 /* ===================================================================
    Dark theme in the hub's identity: same layout as the wiki, hub colours.
    The wiki's own CSS is driven by these variables, so most of the flip
@@ -287,9 +286,6 @@ body { background: #0f1216 !important; color: #e8dcc0; }
 }
 #firstHeading, .firstHeading {
   color: #f5d37a !important;
-  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif !important;
-  font-style: italic;
-  text-shadow: 0 2px 0 #000;
   border-bottom: 1px solid #5a4a28 !important;
   background: none !important;
 }
@@ -310,7 +306,6 @@ body { background: #0f1216 !important; color: #e8dcc0; }
   color: #f5d37a !important;
   border-bottom-color: #5a4a28 !important;
   background: none !important;
-  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif !important;
 }
 .mw-parser-output .mw-headline { color: #f5d37a !important; }
 
@@ -358,7 +353,6 @@ body { background: #0f1216 !important; color: #e8dcc0; }
 }
 .mw-parser-output img.wk-loaded, #article-body img.wk-loaded {
   background: #f4efe2;
-  padding: 1px;
 }
 .mw-parser-output .thumbinner { background: #1b2027 !important; border-color: #5a4a28 !important; }
 .mw-parser-output .thumbcaption, .mw-parser-output .gallerytext { color: #cfc3a6 !important; }
@@ -429,23 +423,11 @@ body { background: #0f1216 !important; color: #e8dcc0; }
 .mw-parser-output .toctogglelabel { color: #d77be8 !important; }
 .mw-parser-output .mw-collapsible-toggle a { color: #d77be8 !important; }
 
-/* narrow screens: the wiki infobox becomes a full-width block instead of a
-   float that squeezes the lead text */
-@media (max-width: 680px) {
-  #article-body .infobox,
-  #article-body .rsw-infobox,
-  #article-body .infobox-item {
-    float: none !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 12px 0 !important;
-    overflow-x: auto !important;
-    overflow-y: visible !important;
-  }
-  #article-body .mw-parser-output,
-  #article-body { word-wrap: break-word; }
-}
+/* sortable tables: pointer + arrow, hub gold */
+#article-body table.sortable th, .mw-parser-output table.sortable th { cursor: pointer; }
+#article-body th .wk-arrow { color: #f5d37a; font-size: .8em; }
+#article-body th.headerSortUp, #article-body th.headerSortDown { color: #ffe9a8 !important; }
+#article-body th.headerSortUp a, #article-body th.headerSortDown a { color: #ffe9a8 !important; }
 
 </style>
 </head>
@@ -1098,6 +1080,7 @@ body { background: #0f1216 !important; color: #e8dcc0; }
   function showArticle(html, displayTitle, title, redirected) {
     $('article-body').innerHTML = html;
     chipImages();
+    initSortables();
     var holder = document.createElement('div');
     holder.innerHTML = displayTitle || esc(title);
     $('heading').innerHTML = holder.innerHTML;
@@ -1316,6 +1299,20 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     openArticle(t, true);
   });
 
+
+  $('article-body').addEventListener('click', function (e) {
+    var th = e.target.closest('th');
+    if (!th) return;
+    var table = th.closest('table');
+    if (!table || !/\bsortable\b/.test(table.className)) return;
+    e.preventDefault();
+    var ths = Array.prototype.filter.call(th.parentNode.children, function (c) { return c.tagName === 'TH'; });
+    var col = ths.indexOf(th);
+    if (col < 0) return;
+    var cur = (table.__wkSort && table.__wkSort[0] && table.__wkSort[0].col === col) ? table.__wkSort[0].dir : 0;
+    sortTable(table, col, cur === 1 ? -1 : 1, e.shiftKey);
+  });
+
   window.addEventListener('popstate', function () {
     var p = new URLSearchParams(location.search);
     var page = p.get('page');
@@ -1331,6 +1328,96 @@ body { background: #0f1216 !important; color: #e8dcc0; }
       setHeading('Search'); status('');
     }
   });
+
+
+  /* ---------------- sortable tables, the wiki's tablesorter ---------------- */
+  function parseCell(td) {
+    if (!td) return { text: '', num: null, empty: true };
+    var v = td.getAttribute('data-sort-value');
+    var text = (v !== null ? v : (td.textContent || '')).replace(/\s+/g, ' ').trim();
+    var stripped = text.replace(/[,\u00a0\s]/g, '');
+    var num = null;
+    if (/^[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?$/.test(stripped)) num = Number(stripped);
+    var empty = (text === '' || /^[-\u2013\u2014?]+$/.test(text));
+    return { text: text, num: num, empty: empty };
+  }
+
+  function columnIsNumeric(table, col) {
+    var rows = table.__wkRows || [], numeric = 0, filled = 0;
+    for (var i = 0; i < rows.length && i < 60; i++) {
+      var c = parseCell(rows[i].cells[col]);
+      if (c.empty) continue;
+      filled++;
+      if (c.num !== null) numeric++;
+    }
+    return filled >= 3 && numeric >= filled * 0.8;
+  }
+
+  function prepareTable(table) {
+    if (table.__wkRows) return table.__wkRows;
+    var head = null, rows = [];
+    Array.prototype.forEach.call(table.rows, function (tr) {
+      var ths = tr.querySelectorAll('th'), tds = tr.querySelectorAll('td');
+      if (!head && ths.length && !tds.length) { head = tr; return; }
+      if (tds.length) rows.push(tr);
+    });
+    if (!head) return null;
+    table.__wkHead = head;
+    table.__wkRows = rows;
+    table.__wkThs = Array.prototype.filter.call(head.children, function (c) { return c.tagName === 'TH'; });
+    table.__wkThs.forEach(function (th) { th.classList.add('headerSort'); });
+    return rows;
+  }
+
+  function sortTable(table, col, dir, additive) {
+    var rows = prepareTable(table);
+    if (!rows || !rows.length) return;
+    var stack = additive ? (table.__wkSort || []).slice() : [];
+    stack = stack.filter(function (s) { return s.col !== col; });
+    stack.unshift({ col: col, dir: dir });
+    table.__wkSort = stack;
+
+    var types = {};
+    rows.sort(function (a, b) {
+      for (var i = 0; i < stack.length; i++) {
+        var s = stack[i];
+        if (!(s.col in types)) types[s.col] = columnIsNumeric(table, s.col);
+        var av = parseCell(a.cells[s.col]), bv = parseCell(b.cells[s.col]);
+        if (av.empty && bv.empty) continue;
+        if (av.empty) return 1;
+        if (bv.empty) return -1;
+        var r;
+        if (types[s.col] && av.num !== null && bv.num !== null) r = av.num - bv.num;
+        else r = av.text.localeCompare(bv.text, 'en', { numeric: true });
+        if (r !== 0) return r * s.dir;
+      }
+      return 0;
+    });
+
+    var parent = rows[0].parentNode;
+    rows.forEach(function (tr) { parent.appendChild(tr); });
+
+    table.__wkThs.forEach(function (th, i) {
+      th.classList.remove('headerSortUp', 'headerSortDown');
+      var old = th.querySelector('.wk-arrow');
+      if (old) old.parentNode.removeChild(old);
+      if (i === col) {
+        th.classList.add(dir > 0 ? 'headerSortUp' : 'headerSortDown');
+        var span = document.createElement('span');
+        span.className = 'wk-arrow';
+        span.textContent = dir > 0 ? ' \u25B2' : ' \u25BC';
+        th.appendChild(span);
+      }
+    });
+  }
+
+  function initSortables() {
+    Array.prototype.forEach.call($('article-body').querySelectorAll('table.sortable'), function (t) {
+      prepareTable(t);
+      var m = /autosort=(\d+),([ad])/.exec(t.className);
+      if (m) sortTable(t, Math.max(0, Number(m[1]) - 1), m[2] === 'd' ? -1 : 1, false);
+    });
+  }
 
   /* ---------------- credit modal ---------------- */
   (function () {
