@@ -120,6 +120,13 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -1662,7 +1669,7 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     var th = e.target.closest('th');
     if (!th) return;
     var table = th.closest('table');
-    if (!table || !/\bsortable\b/.test(table.className)) return;
+    if (!table || !isDataTable(table)) return;
     e.preventDefault();
     var ths = Array.prototype.filter.call(th.parentNode.children, function (c) { return c.tagName === 'TH'; });
     var col = ths.indexOf(th);
@@ -1774,7 +1781,9 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     var text = (v !== null ? v : (td.textContent || '')).replace(/\s+/g, ' ').trim();
     var stripped = text.replace(/[,\u00a0\s]/g, '');
     var num = null;
-    if (/^[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?$/.test(stripped)) num = Number(stripped);
+    var range = /^([-+]?\d[\d,]*(?:\.\d+)?)\s*(?:[\u2013\u2014-]|to)\s*[-+]?\d[\d,]*(?:\.\d+)?$/i.exec(text);
+    if (range) num = Number(range[1].replace(/,/g, ''));
+    else if (/^[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?$/.test(stripped)) num = Number(stripped);
     var empty = (text === '' || /^[-\u2013\u2014?]+$/.test(text));
     return { text: text, num: num, empty: empty };
   }
@@ -1790,13 +1799,40 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     return filled >= 3 && numeric >= filled * 0.8;
   }
 
+  /* Tables the wiki never meant as data: message boxes, navboxes, sidebars,
+     the table of contents and infoboxes. */
+  var NOT_DATA = /(^|\s)(navbox|navbox-inner|messagebox|mw-message-box|ambox|ombox|tmbox|cmbox|fmbox|toc|sidebar|infobox|rsw-infobox|gallery|mw-collapsible-toggle)(\s|$)/i;
+
+  function isDataTable(table) {
+    if (!table || table.tagName !== 'TABLE') return false;
+    if (table.__wkData !== undefined) return table.__wkData;
+    var ok = !NOT_DATA.test(table.className || '');
+    if (ok && table.closest('.navbox, .messagebox, .mw-message-box, .infobox, .rsw-infobox, .toc, #toc, .sidebar')) ok = false;
+    var head = null, bodyRows = 0;
+    if (ok) {
+      Array.prototype.forEach.call(table.rows, function (tr) {
+        var ths = 0, tds = 0;
+        Array.prototype.forEach.call(tr.cells, function (c) {
+          if (c.tagName === 'TH') ths++; else if (c.tagName === 'TD') tds++;
+        });
+        if (!head && ths >= 2 && !tds) { head = tr; return; }
+        if (head && tds) bodyRows++;
+      });
+    }
+    table.__wkData = !!ok && !!head && bodyRows >= 2;
+    return table.__wkData;
+  }
+
   function prepareTable(table) {
     if (table.__wkRows) return table.__wkRows;
     var head = null, rows = [];
     Array.prototype.forEach.call(table.rows, function (tr) {
-      var ths = tr.querySelectorAll('th'), tds = tr.querySelectorAll('td');
-      if (!head && ths.length && !tds.length) { head = tr; return; }
-      if (tds.length) rows.push(tr);
+      var ths = 0, tds = 0;
+      Array.prototype.forEach.call(tr.cells, function (c) {
+        if (c.tagName === 'TH') ths++; else if (c.tagName === 'TD') tds++;
+      });
+      if (!head && ths && !tds) { head = tr; return; }
+      if (tds) rows.push(tr);
     });
     if (!head) return null;
     table.__wkHead = head;
@@ -1850,7 +1886,8 @@ body { background: #0f1216 !important; color: #e8dcc0; }
   }
 
   function initSortables() {
-    Array.prototype.forEach.call($('article-body').querySelectorAll('table.sortable'), function (t) {
+    Array.prototype.forEach.call($('article-body').querySelectorAll('table'), function (t) {
+      if (!isDataTable(t)) return;
       prepareTable(t);
       var m = /autosort=(\d+),([ad])/.exec(t.className);
       if (m) sortTable(t, Math.max(0, Number(m[1]) - 1), m[2] === 'd' ? -1 : 1, false);
@@ -1903,6 +1940,26 @@ body { background: #0f1216 !important; color: #e8dcc0; }
   fromUrl();
 })();
 
+</script>
+<script>
+/* GitHub Pages serves this page with cache-control max-age=600, so a phone can show a
+   version up to ten minutes old. wiki-version.json is fetched with no-store and, when it
+   differs from the build baked below, the page is swapped for a fresh URL. */
+var RS3_WIKI_VERSION = "f446fcbf0523";
+(function () {
+  try {
+    fetch("wiki-version.json?ts=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.v || j.v === RS3_WIKI_VERSION) return;
+        var u = new URL(location.href);
+        if (u.searchParams.get("v") === j.v) return;
+        u.searchParams.set("v", j.v);
+        location.replace(u.toString());
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
