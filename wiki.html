@@ -96,6 +96,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -769,7 +773,7 @@ body { background: #0f1216 !important; color: #e8dcc0; }
 
       <div id="articleview" hidden>
         <div class="mw-content-ltr mw-parser-output" id="article-body" lang="en-GB" dir="ltr"></div>
-        <a class="hubbtn wk-orig" id="orig" href="#" target="_blank" rel="noopener noreferrer">Open the original page on the RuneScape Wiki</a>
+        <a class="hubbtn wk-orig" id="orig" href="https://runescape.wiki" target="_blank" rel="noopener noreferrer">Open the original page on the RuneScape Wiki</a>
       </div>
 
     </div>
@@ -975,6 +979,16 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
   }
   function titleUrl(t) { return ORIGIN + '/w/' + enc(String(t).replace(/ /g, '_')); }
+
+  /* Open a page that lives outside this tool. A plain target=_blank is ignored
+     inside some webviews, so open it ourselves and fall back to the same tab. */
+  function openExternal(url) {
+    var w = null;
+    try { w = window.open(url, '_blank'); } catch (err) { w = null; }
+    if (w) { try { w.opener = null; } catch (err2) {} return true; }
+    location.href = url;
+    return false;
+  }
   function slug(t) { return String(t).replace(/[^A-Za-z0-9._-]+/g, '_'); }
 
   /* ---------------- saved-copy banner ---------------- */
@@ -1550,10 +1564,10 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     e.preventDefault();
     var t = decodeURIComponent(u.pathname.slice(3)).replace(/_/g, ' ');
     if (/^(File|Special|Category|Template|Help|RuneScape):/i.test(t)) {
-      window.open(u.href, '_blank', 'noopener');
+      openExternal(u.href);
       return;
     }
-    if (/redlink=1/.test(u.search)) { window.open(u.href, '_blank', 'noopener'); return; }
+    if (/redlink=1/.test(u.search)) { openExternal(u.href); return; }
     openArticle(t, true);
   });
 
@@ -1570,6 +1584,22 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     var cur = (table.__wkSort && table.__wkSort[0] && table.__wkSort[0].col === col) ? table.__wkSort[0].dir : 0;
     sortTable(table, col, cur === 1 ? -1 : 1, e.shiftKey);
   });
+
+  /* Every link that points outside this tool really opens, even where the
+     browser drops target=_blank. Links inside the tool are handled above and
+     already called preventDefault, so they are left alone. */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#') return;
+    var u;
+    try { u = new URL(href, location.href); } catch (err) { return; }
+    if (u.origin === location.origin) return;
+    e.preventDefault();
+    openExternal(u.href);
+  }, false);
 
   window.addEventListener('popstate', function () {
     var p = new URLSearchParams(location.search);
@@ -1589,6 +1619,69 @@ body { background: #0f1216 !important; color: #e8dcc0; }
 
 
   /* ---------------- sortable tables, the wiki's tablesorter ---------------- */
+  function cloneCell(master) {
+    var c = document.createElement(master.tagName);
+    Array.prototype.forEach.call(master.attributes, function (a) {
+      if (/^(rowspan|colspan)$/i.test(a.name)) return;
+      c.setAttribute(a.name, a.value);
+    });
+    c.innerHTML = master.innerHTML;
+    return c;
+  }
+
+  /* Tables with rowspan/colspan sort into a mess because the rows hold
+     different numbers of cells. Before the first sort, expand every merged
+     cell so each row has one cell per column, repeating the merged value. */
+  function unmergeSpans(table) {
+    if (table.__wkUnmerged) return;
+    var trs = Array.prototype.slice.call(table.rows), grid = [], width = 0, headRow = -1;
+    trs.forEach(function (tr, r) {
+      grid[r] = grid[r] || [];
+      var onlyHead = tr.children.length > 0;
+      Array.prototype.forEach.call(tr.children, function (c) {
+        if (c.tagName !== 'TH') onlyHead = false;
+      });
+      if (onlyHead && headRow < 0) headRow = r;
+      var c = 0;
+      Array.prototype.forEach.call(tr.children, function (cell) {
+        if (cell.tagName !== 'TH' && cell.tagName !== 'TD') return;
+        while (grid[r][c]) c++;
+        var rs = Math.max(1, parseInt(cell.getAttribute('rowspan') || '1', 10) || 1);
+        var cs = Math.max(1, parseInt(cell.getAttribute('colspan') || '1', 10) || 1);
+        for (var i = 0; i < rs && (r + i) < trs.length; i++) {
+          grid[r + i] = grid[r + i] || [];
+          for (var j = 0; j < cs; j++) {
+            if (grid[r + i][c + j]) continue;
+            grid[r + i][c + j] = { master: cell, first: (i === 0 && j === 0) };
+          }
+        }
+        c += cs;
+      });
+      if (grid[r].length > width) width = grid[r].length;
+    });
+    if (!width) { table.__wkUnmerged = true; return; }
+    trs.forEach(function (tr, r) {
+      var slots = grid[r] || [], frag = document.createDocumentFragment();
+      for (var c = 0; c < width; c++) {
+        var s = slots[c];
+        if (!s) {
+          var pad = document.createElement(r === headRow ? 'TH' : 'TD');
+          frag.appendChild(pad);
+        } else if (s.first) {
+          s.master.removeAttribute('rowspan');
+          s.master.removeAttribute('colspan');
+          frag.appendChild(s.master);
+        } else {
+          frag.appendChild(cloneCell(s.master));
+        }
+      }
+      while (tr.firstChild) tr.removeChild(tr.firstChild);
+      tr.appendChild(frag);
+    });
+    table.__wkUnmerged = true;
+    table.__wkRows = null; table.__wkHead = null; table.__wkThs = null;
+  }
+
   function parseCell(td) {
     if (!td) return { text: '', num: null, empty: true };
     var v = td.getAttribute('data-sort-value');
@@ -1628,6 +1721,7 @@ body { background: #0f1216 !important; color: #e8dcc0; }
   }
 
   function sortTable(table, col, dir, additive) {
+    unmergeSpans(table);
     var rows = prepareTable(table);
     if (!rows || !rows.length) return;
     var stack = additive ? (table.__wkSort || []).slice() : [];
@@ -1703,6 +1797,7 @@ body { background: #0f1216 !important; color: #e8dcc0; }
 
   if (window.RS3C && window.RS3C.track) window.RS3C.track('wiki');
 
+  if ($('orig')) $('orig').href = ORIGIN;
   fillSavedDate();
   fromUrl();
 })();
