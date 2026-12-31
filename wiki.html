@@ -88,6 +88,10 @@
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
 <link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
+<link rel="preconnect" href="https://runescape.wiki" crossorigin>
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.cite.styles%7Cext.dismissableSiteNotice.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cjquery.makeCollapsible.styles%7Cjquery.tablesorter.styles%7Cmediawiki.page.gallery.styles%7Cmediawiki.codex.messagebox.styles%7Cmediawiki.helplink%2Cspecial%7Cmediawiki.pager.codex.styles%7Cmediawiki.special.search.styles%7Cmediawiki.widgets.SearchInputWidget.styles%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.search.codex.styles%7Cskins.vector.styles.legacy&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=ext.gadget.falseSubpage%2CstickyTableHeaders%2Cswitch-infobox-styles&only=styles&skin=vector&wgcb=2">
+<link rel="stylesheet" href="https://runescape.wiki/load.php?lang=en-gb&modules=site.styles&only=styles&skin=vector&wgcb=2">
 
 <style>
 /* ===================================================================
@@ -635,6 +639,20 @@ body { background: #0f1216 !important; color: #e8dcc0; }
   #article-body .thumb { float: none !important; margin: 10px auto !important; }
 }
 
+/* phones: search options collapse behind a button, nothing floats over the results */
+.wk-optstoggle { display: none; margin: 8px 0 0; }
+#optswrap { display: block; }
+@media (max-width: 680px) {
+  .wk-optstoggle { display: inline-flex; min-height: 36px; padding: 0 14px; }
+  #optswrap { display: none; }
+  #optswrap.open { display: block; }
+  .mw-search-advanced, .mw-search-ns {
+    position: static !important; float: none !important;
+    background: #1b2027 !important; opacity: 1 !important;
+  }
+  .mw-search-form-wrapper, .mw-search-advanced, .mw-search-ns { z-index: auto !important; }
+}
+
 </style>
 </head>
 <body class="skin-vector-legacy mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector action-view wgl-lightmode wgl-theme-light">
@@ -674,6 +692,8 @@ body { background: #0f1216 !important; color: #e8dcc0; }
             <button class="cdx-button cdx-search-input__end-button" type="submit">Search</button>
           </form>
 
+          <button class="cdx-button wk-optstoggle" id="optsbtn" type="button" aria-expanded="false">Search options</button>
+          <div id="optswrap">
           <div class="mw-search-advanced">
             <button class="adv-head" id="advtoggle" type="button" aria-expanded="false">Advanced search:</button>
             <div class="adv-body" id="advbody" hidden>
@@ -691,6 +711,8 @@ body { background: #0f1216 !important; color: #e8dcc0; }
               <option value="14">Category</option>
               <option value="828">Module</option>
             </select>
+          </div>
+
           </div>
 
           <div class="results-info" id="results-info" hidden></div>
@@ -1433,6 +1455,14 @@ body { background: #0f1216 !important; color: #e8dcc0; }
     if (state.mode === 'article') return;
     if (state.offline) offlinePrefix(state.q, true);
     else doPrefix(state.q, true);
+  });
+
+  var optsBtn = $('optsbtn');
+  if (optsBtn) optsBtn.addEventListener('click', function () {
+    var w = $('optswrap');
+    var open = !w.classList.contains('open');
+    w.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
   $('advtoggle').addEventListener('click', function () {
