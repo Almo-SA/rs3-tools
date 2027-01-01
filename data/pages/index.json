@@ -1,0 +1,458 @@
+{
+ "generated": "2027-01-01T01:08:26Z",
+ "count": 113,
+ "pages": {
+  "Runecrafting": {
+   "file": "Runecrafting.html",
+   "bytes": 560102
+  },
+  "Cooking": {
+   "file": "Cooking.html",
+   "bytes": 375718
+  },
+  "Attack": {
+   "file": "Attack.html",
+   "bytes": 211303
+  },
+  "Defence": {
+   "file": "Defence.html",
+   "bytes": 190552
+  },
+  "Fishing": {
+   "file": "Fishing.html",
+   "bytes": 298360
+  },
+  "Woodcutting": {
+   "file": "Woodcutting.html",
+   "bytes": 375232
+  },
+  "Firemaking": {
+   "file": "Firemaking.html",
+   "bytes": 298599
+  },
+  "Constitution": {
+   "file": "Constitution.html",
+   "bytes": 139127
+  },
+  "Crafting": {
+   "file": "Crafting.html",
+   "bytes": 1065959
+  },
+  "Magic": {
+   "file": "Magic.html",
+   "bytes": 418694
+  },
+  "Prayer": {
+   "file": "Prayer.html",
+   "bytes": 474826
+  },
+  "Farming": {
+   "file": "Farming.html",
+   "bytes": 541974
+  },
+  "Ranged": {
+   "file": "Ranged.html",
+   "bytes": 191632
+  },
+  "Herblore": {
+   "file": "Herblore.html",
+   "bytes": 230740
+  },
+  "Strength": {
+   "file": "Strength.html",
+   "bytes": 281520
+  },
+  "Thieving": {
+   "file": "Thieving.html",
+   "bytes": 982675
+  },
+  "Fletching": {
+   "file": "Fletching.html",
+   "bytes": 387667
+  },
+  "Agility": {
+   "file": "Agility.html",
+   "bytes": 502255
+  },
+  "Slayer": {
+   "file": "Slayer.html",
+   "bytes": 306867
+  },
+  "Construction": {
+   "file": "Construction.html",
+   "bytes": 345010
+  },
+  "Money making guide": {
+   "file": "Money_making_guide.html",
+   "bytes": 4719316
+  },
+  "Hunter": {
+   "file": "Hunter.html",
+   "bytes": 244575
+  },
+  "Summoning": {
+   "file": "Summoning.html",
+   "bytes": 274875
+  },
+  "Necromancy": {
+   "file": "Necromancy.html",
+   "bytes": 376704
+  },
+  "Nex": {
+   "file": "Nex.html",
+   "bytes": 652404
+  },
+  "Dungeoneering": {
+   "file": "Dungeoneering.html",
+   "bytes": 359509
+  },
+  "Kerapac": {
+   "file": "Kerapac.html",
+   "bytes": 468496
+  },
+  "Divination": {
+   "file": "Divination.html",
+   "bytes": 294492
+  },
+  "Vorago": {
+   "file": "Vorago.html",
+   "bytes": 435632
+  },
+  "Invention": {
+   "file": "Invention.html",
+   "bytes": 132004
+  },
+  "Araxxor": {
+   "file": "Araxxor.html",
+   "bytes": 219878
+  },
+  "Soul Reaper": {
+   "file": "Soul_Reaper.html",
+   "bytes": 236987
+  },
+  "Telos, the Warden": {
+   "file": "Telos_the_Warden.html",
+   "bytes": 358242
+  },
+  "Solak, Guardian of the Grove": {
+   "file": "Solak_Guardian_of_the_Grove.html",
+   "bytes": 286618
+  },
+  "Smithing": {
+   "file": "Smithing.html",
+   "bytes": 408139
+  },
+  "Mining": {
+   "file": "Mining.html",
+   "bytes": 760712
+  },
+  "Archaeology": {
+   "file": "Archaeology.html",
+   "bytes": 245471
+  },
+  "Raksha, the Shadow Colossus": {
+   "file": "Raksha_the_Shadow_Colossus.html",
+   "bytes": 336541
+  },
+  "Arch-Glacor": {
+   "file": "Arch-Glacor.html",
+   "bytes": 470810
+  },
+  "TzKal-Zuk": {
+   "file": "TzKal-Zuk.html",
+   "bytes": 332763
+  },
+  "Abyssal whip": {
+   "file": "Abyssal_whip.html",
+   "bytes": 219152
+  },
+  "General Graardor": {
+   "file": "General_Graardor.html",
+   "bytes": 826636
+  },
+  "K'ril Tsutsaroth": {
+   "file": "K_ril_Tsutsaroth.html",
+   "bytes": 898589
+  },
+  "Kree'arra": {
+   "file": "Kree_arra.html",
+   "bytes": 720836
+  },
+  "Commander Zilyana": {
+   "file": "Commander_Zilyana.html",
+   "bytes": 966555
+  },
+  "Torva armour": {
+   "file": "Torva_armour.html",
+   "bytes": 169747
+  },
+  "Virtus equipment": {
+   "file": "Virtus_equipment.html",
+   "bytes": 155418
+  },
+  "Pernix armour": {
+   "file": "Pernix_armour.html",
+   "bytes": 151198
+  },
+  "Kalphite King": {
+   "file": "Kalphite_King.html",
+   "bytes": 314259
+  },
+  "Queen Black Dragon": {
+   "file": "Queen_Black_Dragon.html",
+   "bytes": 417221
+  },
+  "Drygore rapier": {
+   "file": "Drygore_rapier.html",
+   "bytes": 137622
+  },
+  "Drygore mace": {
+   "file": "Drygore_mace.html",
+   "bytes": 133189
+  },
+  "Drygore longsword": {
+   "file": "Drygore_longsword.html",
+   "bytes": 171020
+  },
+  "Ascension crossbow": {
+   "file": "Ascension_crossbow.html",
+   "bytes": 210008
+  },
+  "Seismic wand": {
+   "file": "Seismic_wand.html",
+   "bytes": 139986
+  },
+  "Seismic singularity": {
+   "file": "Seismic_singularity.html",
+   "bytes": 144659
+  },
+  "Tectonic robe armour": {
+   "file": "Tectonic_robe_armour.html",
+   "bytes": 96801
+  },
+  "Sirenic armour": {
+   "file": "Sirenic_armour.html",
+   "bytes": 87972
+  },
+  "Noxious scythe": {
+   "file": "Noxious_scythe.html",
+   "bytes": 167145
+  },
+  "Noxious longbow": {
+   "file": "Noxious_longbow.html",
+   "bytes": 163512
+  },
+  "Noxious staff": {
+   "file": "Noxious_staff.html",
+   "bytes": 207331
+  },
+  "Seiryu the Azure Serpent": {
+   "file": "Seiryu_the_Azure_Serpent.html",
+   "bytes": 550904
+  },
+  "Nex, Angel of Death": {
+   "file": "Nex_Angel_of_Death.html",
+   "bytes": 313136
+  },
+  "Khopesh of Tumeken": {
+   "file": "Khopesh_of_Tumeken.html",
+   "bytes": 157094
+  },
+  "Khopesh of Elidinis": {
+   "file": "Khopesh_of_Elidinis.html",
+   "bytes": 157664
+  },
+  "Temple of Aminishi": {
+   "file": "Temple_of_Aminishi.html",
+   "bytes": 210989
+  },
+  "Elite sirenic armour": {
+   "file": "Elite_sirenic_armour.html",
+   "bytes": 100486
+  },
+  "Elite tectonic robe armour": {
+   "file": "Elite_tectonic_robe_armour.html",
+   "bytes": 97191
+  },
+  "Dragonkin Laboratory": {
+   "file": "Dragonkin_Laboratory.html",
+   "bytes": 196184
+  },
+  "The Shadow Reef": {
+   "file": "The_Shadow_Reef.html",
+   "bytes": 246495
+  },
+  "Trimmed masterwork melee armour": {
+   "file": "Trimmed_masterwork_melee_armour.html",
+   "bytes": 230414
+  },
+  "Eldritch crossbow": {
+   "file": "Eldritch_crossbow.html",
+   "bytes": 205400
+  },
+  "Masterwork equipment": {
+   "file": "Masterwork_equipment.html",
+   "bytes": 281733
+  },
+  "Vorkath": {
+   "file": "Vorkath.html",
+   "bytes": 314312
+  },
+  "Fractured Staff of Armadyl": {
+   "file": "Fractured_Staff_of_Armadyl.html",
+   "bytes": 263384
+  },
+  "Croesus": {
+   "file": "Croesus.html",
+   "bytes": 312468
+  },
+  "Ek-ZekKil": {
+   "file": "Ek-ZekKil.html",
+   "bytes": 209856
+  },
+  "Bow of the Last Guardian": {
+   "file": "Bow_of_the_Last_Guardian.html",
+   "bytes": 202073
+  },
+  "Rasial, the First Necromancer": {
+   "file": "Rasial_the_First_Necromancer.html",
+   "bytes": 390702
+  },
+  "Clue scroll": {
+   "file": "Clue_scroll.html",
+   "bytes": 52473
+  },
+  "Hallowe'en mask (disambiguation)": {
+   "file": "Hallowe_en_mask_disambiguation_.html",
+   "bytes": 3592
+  },
+  "Recipe for Disaster": {
+   "file": "Recipe_for_Disaster.html",
+   "bytes": 113998
+  },
+  "Christmas cracker": {
+   "file": "Christmas_cracker.html",
+   "bytes": 112338
+  },
+  "Blue partyhat": {
+   "file": "Blue_partyhat.html",
+   "bytes": 113373
+  },
+  "Green partyhat": {
+   "file": "Green_partyhat.html",
+   "bytes": 98788
+  },
+  "White partyhat": {
+   "file": "White_partyhat.html",
+   "bytes": 99880
+  },
+  "Red partyhat": {
+   "file": "Red_partyhat.html",
+   "bytes": 102021
+  },
+  "Yellow partyhat": {
+   "file": "Yellow_partyhat.html",
+   "bytes": 98062
+  },
+  "Purple partyhat": {
+   "file": "Purple_partyhat.html",
+   "bytes": 99912
+  },
+  "Santa hat": {
+   "file": "Santa_hat.html",
+   "bytes": 108277
+  },
+  "Treasure Trails": {
+   "file": "Treasure_Trails.html",
+   "bytes": 998658
+  },
+  "Desert Treasure": {
+   "file": "Desert_Treasure.html",
+   "bytes": 191530
+  },
+  "Black partyhat": {
+   "file": "Black_partyhat.html",
+   "bytes": 108162
+  },
+  "Soul altar": {
+   "file": "Soul_altar.html",
+   "bytes": 121036
+  },
+  "While Guthix Sleeps": {
+   "file": "While_Guthix_Sleeps.html",
+   "bytes": 300371
+  },
+  "The Temple at Senntisten": {
+   "file": "The_Temple_at_Senntisten.html",
+   "bytes": 125101
+  },
+  "Ritual of the Mahjarrat": {
+   "file": "Ritual_of_the_Mahjarrat.html",
+   "bytes": 275815
+  },
+  "Coins": {
+   "file": "Coins.html",
+   "bytes": 351835
+  },
+  "Partyhats": {
+   "file": "Partyhats.html",
+   "bytes": 118701
+  },
+  "Grand Exchange": {
+   "file": "Grand_Exchange.html",
+   "bytes": 403259
+  },
+  "Plague's End": {
+   "file": "Plague_s_End.html",
+   "bytes": 190974
+  },
+  "The World Wakes": {
+   "file": "The_World_Wakes.html",
+   "bytes": 172319
+  },
+  "Bond": {
+   "file": "Bond.html",
+   "bytes": 254064
+  },
+  "Malevolent armour": {
+   "file": "Malevolent_armour.html",
+   "bytes": 99989
+  },
+  "Treasure Hunter": {
+   "file": "Treasure_Hunter.html",
+   "bytes": 176830
+  },
+  "Boss pets": {
+   "file": "Boss_pets.html",
+   "bytes": 268658
+  },
+  "Perks": {
+   "file": "Perks.html",
+   "bytes": 187115
+  },
+  "Sliske's Endgame": {
+   "file": "Sliske_s_Endgame.html",
+   "bytes": 231895
+  },
+  "Children of Mah": {
+   "file": "Children_of_Mah.html",
+   "bytes": 143512
+  },
+  "Extinction": {
+   "file": "Extinction.html",
+   "bytes": 195665
+  },
+  "List of quests": {
+   "file": "List_of_quests.html",
+   "bytes": 224681
+  },
+  "Curse of the Black Stone": {
+   "file": "Curse_of_the_Black_Stone.html",
+   "bytes": 158506
+  },
+  "City of Senntisten": {
+   "file": "City_of_Senntisten.html",
+   "bytes": 158089
+  }
+ }
+}
